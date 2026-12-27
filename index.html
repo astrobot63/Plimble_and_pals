@@ -1,106 +1,2565 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#302d7b">
-<title>Plimble &amp; Pals</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%2355e9ee' stroke='%2310133f' stroke-width='5'/%3E%3Cellipse cx='23' cy='28' rx='3' ry='4' fill='%2310133f'/%3E%3Cellipse cx='41' cy='28' rx='3' ry='4' fill='%2310133f'/%3E%3Cpath d='M25 39q7 7 14 0' fill='none' stroke='%2310133f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<style>
-:root{--purple:#393783;--deep:#29296c;--edge:#4c56b1;--ink:#fff;--cyan:#51edff;--gold:#ffe32f;--mint:#59f3e4}*{box-sizing:border-box}body{margin:0;background:#302f7d;color:var(--ink);font-family:Trebuchet MS,system-ui,sans-serif;font-weight:800}button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.app{min-height:100vh;display:grid;grid-template-columns:132px minmax(370px,1fr) minmax(400px,1fr);overflow:hidden;background:var(--purple)}.rail{position:relative;z-index:2;background:#383986;border-right:3px solid #272869;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:7px;overflow:auto}.meter{font-size:19px;color:#11e6ff;text-shadow:0 2px #171752;margin:0 0 6px}.roster{width:100%;display:flex;flex-direction:column;align-items:center;gap:7px}.upgrade{position:relative;width:100px;height:76px;border-radius:16px;background:transparent;display:flex;align-items:center;justify-content:center;transition:.16s}.upgrade:hover,.upgrade.active{background:#4c4ca3}.upgrade.active{box-shadow:inset 0 0 0 2px #5aedff}.upgrade.locked{opacity:.32;filter:brightness(.65);cursor:default}.upgrade .uemoji{position:relative;width:55px;height:51px;border:4px solid #10133f;border-radius:48% 53% 40% 43%;box-shadow:2px 4px #15164d;display:grid;place-items:center;font-size:27px}.upgrade .uemoji:before,.upgrade .uemoji:after{content:"";position:absolute;top:37%;width:5px;height:7px;background:#101139;border-radius:50%}.upgrade .uemoji:before{left:27%}.upgrade .uemoji:after{right:27%}.upgrade .face{position:absolute;top:49%;font-size:12px;color:#101139}.upgrade .tool{position:absolute;right:4px;bottom:7px;font-size:27px;filter:drop-shadow(2px 2px #101139)}.upgrade .lvl{position:absolute;bottom:-2px;font-size:13px;color:#65f7ff;text-shadow:1px 2px #16164c}.center{min-width:0;position:relative;padding:14px 19px 20px;background:#2c2c71;overflow:hidden}.center:after{content:"";pointer-events:none;position:absolute;z-index:0;right:-1px;top:0;border-top:50vh solid transparent;border-bottom:50vh solid transparent;border-left:33px solid #353581}.money{height:75px;display:flex;align-items:flex-start;justify-content:center;gap:8px;position:relative;z-index:1}.coins{font-size:clamp(48px,5vw,67px);line-height:1;letter-spacing:-3px;text-shadow:0 3px #191955}.coin{display:inline-grid;place-items:center;width:48px;height:48px;border:5px solid #fff500;border-radius:50%;background:linear-gradient(145deg,#ffe635,#ffb914);color:#ffe321;box-shadow:0 4px 0 #9e7e00, inset 0 0 0 3px #ffdd18;vertical-align:middle}.money>.coin{width:49px;height:49px;margin-top:1px}.board{position:relative;z-index:1;width:min(100%,390px);aspect-ratio:1;margin:4px auto 24px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px}.cell{position:relative;background:#34357b;border:6px solid #4a55ad;border-radius:28px;display:grid;place-items:center;min-width:0;transition:background .15s,border-color .15s}.cell:hover{background:#3d4290}.cell.selected{background:#2288ba;border-color:#4d6cce;box-shadow:inset 0 0 0 3px #63edff}.blob{position:relative;width:76%;aspect-ratio:1;border-radius:49% 52% 42% 44%;border:4px solid #101340;box-shadow:2px 4px 0 #171650;display:grid;place-items:center;font-size:clamp(24px,3vw,40px);transform:rotate(-4deg)}.blob:before,.blob:after{content:"";position:absolute;top:36%;width:6px;height:8px;background:#11113b;border-radius:50%}.blob:before{left:28%}.blob:after{right:28%}.face{position:absolute;top:51%;font-size:15px;line-height:1;color:#10103b}.cell .level{position:absolute;top:4px;font-size:14px;z-index:2;text-shadow:1px 2px #172150}.weapon{position:absolute;right:-11px;bottom:1px;font-size:29px;filter:drop-shadow(2px 2px #111143)}.summon{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:13px;width:min(285px,90%);height:92px;margin:auto;border-radius:28px;background:#60f1ee;border:8px solid #54bdff;box-shadow:0 9px 0 #15164d,0 12px #161752;color:white;font-size:36px;text-shadow:0 2px #34b5cf;transition:.12s}.summon:hover{transform:translateY(-2px);filter:brightness(1.06)}.summon:active{transform:translateY(5px);box-shadow:0 4px #15164d}.summon .sample{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:48% 52% 43% 45%;background:#a98be9;border:4px solid #16164f;font-size:28px}.summon .sample:before,.summon .sample:after{content:"";position:absolute;top:38%;width:5px;height:7px;background:#11113b;border-radius:50%}.summon .sample:before{left:26%}.summon .sample:after{right:26%}.summon .face{font-size:13px}.summon .price{display:flex;align-items:center;gap:8px}.summon .coin{width:40px;height:40px}.right{position:relative;z-index:1;background:#393783;min-width:0;padding:10px 0 16px}.right-head{height:70px;padding:0 20px 0 23px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:23px;letter-spacing:-.6px}.actions{display:flex;gap:8px}.iconbtn{font-size:19px;background:#29296a;border:1px solid #5050a1;border-radius:12px;padding:8px 11px}.iconbtn:hover{background:#4a4997}.stage{height:calc((100vh - 93px)/3);min-height:155px;max-height:225px;position:relative;border-bottom:9px solid #11114f;border-radius:0 0 3px 3px;margin-bottom:10px;overflow:hidden}.stage:before{content:"";position:absolute;right:0;top:30px;width:22%;height:26px;background:#2d2d72;border-radius:14px 0 0 14px;box-shadow:-35px 0 #303077,-72px -10px #303077}.fightBtn{position:absolute;left:12%;top:16px;width:40%;height:calc(100% - 21px);background:transparent;display:grid;place-items:center}.combatant{position:relative;width:96px;height:96px;border-radius:24px;background:#2489b5;border:5px solid #4053a4;display:grid;place-items:center;transition:.2s}.stage.locked .combatant{filter:brightness(.8)}.combatant .lvl{position:absolute;top:1px;font-size:14px}.combatant .blob{width:72%;font-size:34px}.swordtag{position:absolute;top:-42px;left:2px;font-size:21px;text-shadow:1px 2px #151544;white-space:nowrap}.health{position:absolute;top:-33px;right:-10px;color:#fff;font-size:22px;text-shadow:1px 2px #16164d;white-space:nowrap}.heart{color:#ff8fa6;font-size:23px}.boss{position:absolute;bottom:3px;left:48%;font-size:75px;filter:drop-shadow(3px 3px 0 #141449);transform:scaleX(-1);transition:transform .15s,filter .15s}.stage.attacking .boss{transform:scaleX(-1) translateX(-22px) rotate(-10deg);filter:drop-shadow(4px 4px 5px #ff5b6d)}.stage.attacking .combatant{transform:translateX(22px)}.stage.defending .boss{transform:scaleX(-1) translateY(-13px) rotate(10deg)}.chest{position:absolute;bottom:8px;right:7%;width:91px;height:62px;border-radius:17px 17px 9px 9px;background:linear-gradient(#ffe829 0 48%,#ff9e26 48%);border:7px solid #111143;box-shadow:inset 0 0 0 3px #ffcf20;font-size:0}.chest:before{content:"";position:absolute;left:25px;right:25px;top:-7px;height:53px;background:#ffb02b;border-left:7px solid #101143;border-right:7px solid #101143}.chest:after{content:"";position:absolute;left:37px;top:15px;width:11px;height:11px;border-radius:50%;background:#171447}.chest.ready{animation:glint 1s infinite alternate}.chest:focus-visible{outline-offset:2px}.web{position:absolute;right:-7px;top:0;color:#90f1ff;font-size:34px;opacity:.85}.web.left{right:auto;left:-6px;top:auto;bottom:-27px}.stageStatus{position:absolute;left:9px;bottom:13px;font-size:11px;color:#d5d4ff;max-width:42%;line-height:1.2}.stageStatus b{color:#6cf5ff}.win-toast{position:fixed;left:50%;bottom:20px;z-index:8;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff;color:#292765;padding:11px 17px;border-radius:14px;box-shadow:0 5px 0 #16164c;transition:.2s}.win-toast.show{opacity:1;transform:translate(-50%,0)}.modal-bg{position:fixed;inset:0;z-index:10;background:#11113bc9;display:none;place-items:center;padding:20px}.modal-bg.open{display:grid}.modal{width:min(420px,100%);max-height:88vh;overflow:auto;background:#393783;border:3px solid #5e67bd;border-radius:22px;padding:20px;box-shadow:0 10px #171650}.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.mhead h2{margin:0;font-size:23px}.close{background:#28286b;border-radius:10px;width:34px;height:34px;font-size:21px}.setting{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #55559b;padding:13px 0}.setting small{display:block;color:#c9c8ff;font-size:11px}.toggle{width:46px;height:26px;border-radius:18px;background:#666;padding:3px}.toggle:after{content:"";display:block;width:20px;height:20px;background:white;border-radius:50%;transition:.15s}.toggle.on{background:#2ed8d7}.toggle.on:after{transform:translateX(20px)}.modal p{line-height:1.6;color:#e1e0ff}.reset,.tutorialBtn{background:#ff7897;border-radius:10px;padding:8px 11px}.infofoot{font-size:12px;color:#bdbdf2}.infofoot a{color:#67f4ff}.footer{text-align:center;padding:8px 6px;color:#c2c2ee;font-size:11px}.footer a{color:#63f2ff;text-decoration:none}.footer a:hover{text-decoration:underline}.tutorialShade{position:fixed;inset:0;background:#10103b99;z-index:20;display:none}.tutorialShade.open{display:block}.tutorialCard{position:fixed;z-index:22;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 30px));background:#f8fbff;color:#24245e;border:4px solid #55ecff;border-radius:20px;padding:18px 20px;box-shadow:0 8px 0 #14134d}.tutorialCard h2{margin:0 34px 8px 0;font-size:21px}.tutorialCard p{margin:0;line-height:1.5;color:#3e3e72}.tControls{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.tControls button{border-radius:10px;background:#34347e;padding:9px 13px}.tControls .skip{background:transparent;color:#595a93}.tCount{font-size:12px;color:#61618b}.tutorialTarget{position:relative!important;z-index:21!important;box-shadow:0 0 0 5px #fff,0 0 0 10px #ffdf3b!important}.tutorialAuto{position:fixed;right:18px;bottom:18px;z-index:19;background:#f9faff;color:#292765;border-radius:13px;padding:10px 13px;box-shadow:0 4px #16164d;font-size:12px}.tutorialAuto button{margin-left:8px;background:#34347e;border-radius:7px;padding:5px 8px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-@keyframes glint{to{filter:brightness(1.22);transform:translateY(-2px)}}
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#302d7b" name="theme-color"/>
+  <title>
+   Plimble &amp; Pals
+  </title>
+  <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%2355e9ee' stroke='%2310133f' stroke-width='5'/%3E%3Cellipse cx='23' cy='28' rx='3' ry='4' fill='%2310133f'/%3E%3Cellipse cx='41' cy='28' rx='3' ry='4' fill='%2310133f'/%3E%3Cpath d='M25 39q7 7 14 0' fill='none' stroke='%2310133f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+  <style>
+   :root {
+  --purple:#393783;
+  --deep:#29296c;
+  --edge:#4c56b1;
+  --ink:#fff;
+  --cyan:#51edff;
+  --gold:#ffe32f;
+  --mint:#59f3e4
+}
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:#302f7d;
+  color:var(--ink);
+  font-family:Trebuchet MS,system-ui,sans-serif;
+  font-weight:800
+}
+button {
+  font:inherit;
+  color:inherit;
+  border:0;
+  cursor:pointer
+}
+button:focus-visible,a:focus-visible,input:focus-visible {
+  outline:3px solid var(--cyan);
+  outline-offset:3px
+}
+.app {
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:132px minmax(370px,1fr) minmax(400px,1fr);
+  overflow:hidden;
+  background:var(--purple)
+}
+.rail {
+  position:relative;
+  z-index:2;
+  background:#383986;
+  border-right:3px solid #272869;
+  padding:12px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  overflow:auto
+}
+.meter {
+  font-size:19px;
+  color:#11e6ff;
+  text-shadow:0 2px #171752;
+  margin:0 0 6px
+}
+.roster {
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px
+}
+.upgrade {
+  position:relative;
+  width:100px;
+  height:76px;
+  border-radius:16px;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.16s
+}
+.upgrade:hover,.upgrade.active {
+  background:#4c4ca3
+}
+.upgrade.active {
+  box-shadow:inset 0 0 0 2px #5aedff
+}
+.upgrade.locked {
+  opacity:.32;
+  filter:brightness(.65);
+  cursor:default
+}
+.upgrade .uemoji {
+  position:relative;
+  width:55px;
+  height:51px;
+  border:4px solid #10133f;
+  border-radius:48% 53% 40% 43%;
+  box-shadow:2px 4px #15164d;
+  display:grid;
+  place-items:center;
+  font-size:27px
+}
+.upgrade .uemoji:before,.upgrade .uemoji:after {
+  content:"";
+  position:absolute;
+  top:37%;
+  width:5px;
+  height:7px;
+  background:#101139;
+  border-radius:50%
+}
+.upgrade .uemoji:before {
+  left:27%
+}
+.upgrade .uemoji:after {
+  right:27%
+}
+.upgrade .face {
+  position:absolute;
+  top:49%;
+  font-size:12px;
+  color:#101139
+}
+.upgrade .tool {
+  position:absolute;
+  right:4px;
+  bottom:7px;
+  font-size:27px;
+  filter:drop-shadow(2px 2px #101139)
+}
+.upgrade .lvl {
+  position:absolute;
+  bottom:-2px;
+  font-size:13px;
+  color:#65f7ff;
+  text-shadow:1px 2px #16164c
+}
+.center {
+  min-width:0;
+  position:relative;
+  padding:14px 19px 20px;
+  background:#2c2c71;
+  overflow:hidden
+}
+.center:after {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  z-index:0;
+  right:-1px;
+  top:0;
+  border-top:50vh solid transparent;
+  border-bottom:50vh solid transparent;
+  border-left:33px solid #353581
+}
+.money {
+  height:75px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  gap:8px;
+  position:relative;
+  z-index:1
+}
+.coins {
+  font-size:clamp(48px,5vw,67px);
+  line-height:1;
+  letter-spacing:-3px;
+  text-shadow:0 3px #191955
+}
+.coin {
+  display:inline-grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  border:5px solid #fff500;
+  border-radius:50%;
+  background:linear-gradient(145deg,#ffe635,#ffb914);
+  color:#ffe321;
+  box-shadow:0 4px 0 #9e7e00, inset 0 0 0 3px #ffdd18;
+  vertical-align:middle
+}
+.money>.coin {
+  width:49px;
+  height:49px;
+  margin-top:1px
+}
+.board {
+  position:relative;
+  z-index:1;
+  width:min(100%,390px);
+  aspect-ratio:1;
+  margin:4px auto 24px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);
+  gap:6px
+}
+.cell {
+  position:relative;
+  background:#34357b;
+  border:6px solid #4a55ad;
+  border-radius:28px;
+  display:grid;
+  place-items:center;
+  min-width:0;
+  transition:background .15s,border-color .15s
+}
+.cell:hover {
+  background:#3d4290
+}
+.cell.selected {
+  background:#2288ba;
+  border-color:#4d6cce;
+  box-shadow:inset 0 0 0 3px #63edff
+}
+.blob {
+  position:relative;
+  width:76%;
+  aspect-ratio:1;
+  border-radius:49% 52% 42% 44%;
+  border:4px solid #101340;
+  box-shadow:2px 4px 0 #171650;
+  display:grid;
+  place-items:center;
+  font-size:clamp(24px,3vw,40px);
+  transform:rotate(-4deg)
+}
+.blob:before,.blob:after {
+  content:"";
+  position:absolute;
+  top:36%;
+  width:6px;
+  height:8px;
+  background:#11113b;
+  border-radius:50%
+}
+.blob:before {
+  left:28%
+}
+.blob:after {
+  right:28%
+}
+.face {
+  position:absolute;
+  top:51%;
+  font-size:15px;
+  line-height:1;
+  color:#10103b
+}
+.cell .level {
+  position:absolute;
+  top:4px;
+  font-size:14px;
+  z-index:2;
+  text-shadow:1px 2px #172150
+}
+.weapon {
+  position:absolute;
+  right:-11px;
+  bottom:1px;
+  font-size:29px;
+  filter:drop-shadow(2px 2px #111143)
+}
+.summon {
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  width:min(285px,90%);
+  height:92px;
+  margin:auto;
+  border-radius:28px;
+  background:#60f1ee;
+  border:8px solid #54bdff;
+  box-shadow:0 9px 0 #15164d,0 12px #161752;
+  color:white;
+  font-size:36px;
+  text-shadow:0 2px #34b5cf;
+  transition:.12s
+}
+.summon:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.06)
+}
+.summon:active {
+  transform:translateY(5px);
+  box-shadow:0 4px #15164d
+}
+.summon .sample {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:60px;
+  height:60px;
+  border-radius:48% 52% 43% 45%;
+  background:#a98be9;
+  border:4px solid #16164f;
+  font-size:28px
+}
+.summon .sample:before,.summon .sample:after {
+  content:"";
+  position:absolute;
+  top:38%;
+  width:5px;
+  height:7px;
+  background:#11113b;
+  border-radius:50%
+}
+.summon .sample:before {
+  left:26%
+}
+.summon .sample:after {
+  right:26%
+}
+.summon .face {
+  font-size:13px
+}
+.summon .price {
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+.summon .coin {
+  width:40px;
+  height:40px
+}
+.right {
+  position:relative;
+  z-index:1;
+  background:#393783;
+  min-width:0;
+  padding:10px 0 16px
+}
+.right-head {
+  height:70px;
+  padding:0 20px 0 23px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between
+}
+.brand {
+  font-size:23px;
+  letter-spacing:-.6px
+}
+.actions {
+  display:flex;
+  gap:8px
+}
+.iconbtn {
+  font-size:19px;
+  background:#29296a;
+  border:1px solid #5050a1;
+  border-radius:12px;
+  padding:8px 11px
+}
+.iconbtn:hover {
+  background:#4a4997
+}
+.stage {
+  height:calc((100vh - 93px)/3);
+  min-height:155px;
+  max-height:225px;
+  position:relative;
+  border-bottom:9px solid #11114f;
+  border-radius:0 0 3px 3px;
+  margin-bottom:10px;
+  overflow:hidden
+}
+.stage:before {
+  content:"";
+  position:absolute;
+  right:0;
+  top:30px;
+  width:22%;
+  height:26px;
+  background:#2d2d72;
+  border-radius:14px 0 0 14px;
+  box-shadow:-35px 0 #303077,-72px -10px #303077
+}
+.fightBtn {
+  position:absolute;
+  left:12%;
+  top:16px;
+  width:40%;
+  height:calc(100% - 21px);
+  background:transparent;
+  display:grid;
+  place-items:center
+}
+.combatant {
+  position:relative;
+  width:96px;
+  height:96px;
+  border-radius:24px;
+  background:#2489b5;
+  border:5px solid #4053a4;
+  display:grid;
+  place-items:center;
+  transition:.2s
+}
+.stage.locked .combatant {
+  filter:brightness(.8)
+}
+.combatant .lvl {
+  position:absolute;
+  top:1px;
+  font-size:14px
+}
+.combatant .blob {
+  width:72%;
+  font-size:34px
+}
+.swordtag {
+  position:absolute;
+  top:-42px;
+  left:2px;
+  font-size:21px;
+  text-shadow:1px 2px #151544;
+  white-space:nowrap
+}
+.health {
+  position:absolute;
+  top:-33px;
+  right:-10px;
+  color:#fff;
+  font-size:22px;
+  text-shadow:1px 2px #16164d;
+  white-space:nowrap
+}
+.heart {
+  color:#ff8fa6;
+  font-size:23px
+}
+.boss {
+  position:absolute;
+  bottom:3px;
+  left:48%;
+  font-size:75px;
+  filter:drop-shadow(3px 3px 0 #141449);
+  transform:scaleX(-1);
+  transition:transform .15s,filter .15s
+}
+.stage.attacking .boss {
+  transform:scaleX(-1) translateX(-22px) rotate(-10deg);
+  filter:drop-shadow(4px 4px 5px #ff5b6d)
+}
+.stage.attacking .combatant {
+  transform:translateX(22px)
+}
+.stage.defending .boss {
+  transform:scaleX(-1) translateY(-13px) rotate(10deg)
+}
+.chest {
+  position:absolute;
+  bottom:8px;
+  right:7%;
+  width:91px;
+  height:62px;
+  border-radius:17px 17px 9px 9px;
+  background:linear-gradient(#ffe829 0 48%,#ff9e26 48%);
+  border:7px solid #111143;
+  box-shadow:inset 0 0 0 3px #ffcf20;
+  font-size:0
+}
+.chest:before {
+  content:"";
+  position:absolute;
+  left:25px;
+  right:25px;
+  top:-7px;
+  height:53px;
+  background:#ffb02b;
+  border-left:7px solid #101143;
+  border-right:7px solid #101143
+}
+.chest:after {
+  content:"";
+  position:absolute;
+  left:37px;
+  top:15px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:#171447
+}
+.chest.ready {
+  animation:glint 1s infinite alternate
+}
+.chest:focus-visible {
+  outline-offset:2px
+}
+.web {
+  position:absolute;
+  right:-7px;
+  top:0;
+  color:#90f1ff;
+  font-size:34px;
+  opacity:.85
+}
+.web.left {
+  right:auto;
+  left:-6px;
+  top:auto;
+  bottom:-27px
+}
+.stageStatus {
+  position:absolute;
+  left:9px;
+  bottom:13px;
+  font-size:11px;
+  color:#d5d4ff;
+  max-width:42%;
+  line-height:1.2
+}
+.stageStatus b {
+  color:#6cf5ff
+}
+.win-toast {
+  position:fixed;
+  left:50%;
+  bottom:20px;
+  z-index:8;
+  transform:translate(-50%,20px);
+  opacity:0;
+  pointer-events:none;
+  background:#fff;
+  color:#292765;
+  padding:11px 17px;
+  border-radius:14px;
+  box-shadow:0 5px 0 #16164c;
+  transition:.2s
+}
+.win-toast.show {
+  opacity:1;
+  transform:translate(-50%,0)
+}
+.modal-bg {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:#11113bc9;
+  display:none;
+  place-items:center;
+  padding:20px
+}
+.modal-bg.open {
+  display:grid
+}
+.modal {
+  width:min(420px,100%);
+  max-height:88vh;
+  overflow:auto;
+  background:#393783;
+  border:3px solid #5e67bd;
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 10px #171650
+}
+.mhead {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px
+}
+.mhead h2 {
+  margin:0;
+  font-size:23px
+}
+.close {
+  background:#28286b;
+  border-radius:10px;
+  width:34px;
+  height:34px;
+  font-size:21px
+}
+.setting {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid #55559b;
+  padding:13px 0
+}
+.setting small {
+  display:block;
+  color:#c9c8ff;
+  font-size:11px
+}
+.toggle {
+  width:46px;
+  height:26px;
+  border-radius:18px;
+  background:#666;
+  padding:3px
+}
+.toggle:after {
+  content:"";
+  display:block;
+  width:20px;
+  height:20px;
+  background:white;
+  border-radius:50%;
+  transition:.15s
+}
+.toggle.on {
+  background:#2ed8d7
+}
+.toggle.on:after {
+  transform:translateX(20px)
+}
+.modal p {
+  line-height:1.6;
+  color:#e1e0ff
+}
+.reset,.tutorialBtn {
+  background:#ff7897;
+  border-radius:10px;
+  padding:8px 11px
+}
+.infofoot {
+  font-size:12px;
+  color:#bdbdf2
+}
+.infofoot a {
+  color:#67f4ff
+}
+.footer {
+  text-align:center;
+  padding:8px 6px;
+  color:#c2c2ee;
+  font-size:11px
+}
+.footer a {
+  color:#63f2ff;
+  text-decoration:none
+}
+.footer a:hover {
+  text-decoration:underline
+}
+.tutorialShade {
+  position:fixed;
+  inset:0;
+  background:#10103b99;
+  z-index:20;
+  display:none
+}
+.tutorialShade.open {
+  display:block
+}
+.tutorialCard {
+  pointer-events:none;
+  position:fixed;
+  z-index:22;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:min(420px,calc(100vw - 30px));
+  background:#f8fbff;
+  color:#24245e;
+  border:4px solid #55ecff;
+  border-radius:20px;
+  padding:18px 20px;
+  box-shadow:0 8px 0 #14134d
+}
+.tutorialCard h2 {
+  margin:0 34px 8px 0;
+  font-size:21px
+}
+.tutorialCard p {
+  margin:0;
+  line-height:1.5;
+  color:#3e3e72
+}
+.tControls {
+  display:none;
+  flex-wrap:wrap;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:15px
+}
+.tControls button {
+  border-radius:10px;
+  background:#34347e;
+  padding:9px 13px
+}
+.tControls .skip {
+  background:transparent;
+  color:#595a93
+}
+.tCount {
+  font-size:12px;
+  color:#61618b
+}
+.tutorialTarget {
+  position:relative!important;
+  z-index:21!important;
+  box-shadow:0 0 0 5px #fff,0 0 0 10px #ffdf3b!important
+}
+
+/* The tutorial is a guided interaction, not a dismissible overlay. */
+.tControls{display:none!important}
+.tutorialShade.open{pointer-events:none;background:#10103b55}
+.tutorialCard{pointer-events:none;padding:12px 16px;width:max-content;max-width:calc(100vw - 28px);text-align:center;border-width:3px}
+.tutorialCard h2{margin:0;font-size:18px}
+.tutorialCard p{font-size:13px;margin-top:3px}
+.tutorialFinger{position:fixed;z-index:1000;pointer-events:none;font-size:38px;line-height:1;filter:drop-shadow(0 3px 2px #1118);transform:translate(-12px,-8px);}
+body.tutorial-lock button:not(.tutorialTarget),body.tutorial-lock input,body.tutorial-lock select,body.tutorial-lock a{pointer-events:none!important;filter:saturate(.45)}
+body.tutorial-lock .cell:not(.tutorialTarget){pointer-events:none!important}
+body.tutorial-lock .stage:not(.tutorialTarget){pointer-events:none!important}
+body.tutorial-lock .tutorialTarget{pointer-events:auto!important;position:relative!important;z-index:30!important;box-shadow:0 0 0 4px #fff,0 0 0 9px #ffdf3b,0 0 24px #ffe45c!important}
+body.tutorial-lock .tutorialCard,body.tutorial-lock .tutorialFinger{pointer-events:none!important}
+
+.tutorialAuto {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:19;
+  background:#f9faff;
+  color:#292765;
+  border-radius:13px;
+  padding:10px 13px;
+  box-shadow:0 4px #16164d;
+  font-size:12px
+}
+.tutorialAuto button {
+  margin-left:8px;
+  background:#34347e;
+  border-radius:7px;
+  padding:5px 8px
+}
+.sr {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0)
+}
+@keyframes glint {
+  to {
+    filter:brightness(1.22);
+    transform:translateY(-2px)
+  }
+}
 /* Lane battle and hand-drawn weapon details */
-.upgrade .uemoji{font-size:0}.upgrade .tool{font-size:0}.weapon{font-size:0}.weapon svg{display:block;width:100%;height:100%;overflow:visible}
+.upgrade .uemoji {
+  font-size:0
+}
+.upgrade .tool {
+  font-size:0
+}
+.weapon {
+  font-size:0
+}
+.weapon svg {
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible
+}
 /* Keep weapon art clear of each pal's face and tile edges. */
-.upgrade{height:66px;margin:0}.upgrade .uemoji{width:45px;height:43px;border-width:3px;transform:translateX(-5px)}.upgrade .weapon{right:8px;bottom:14px;width:20px;height:24px;filter:drop-shadow(1px 1px #101139)}.upgrade .lvl{bottom:-1px;font-size:11px;display:flex;gap:3px;align-items:center}.upgrade .lvl small{font-size:9px;color:#fff}.blob{overflow:visible}.blob>.weapon{right:-7px;bottom:2px;width:22px;height:25px;filter:drop-shadow(1px 1px #111143)}.cell.reserved{border-style:dashed;opacity:.75}.cell .blob{width:69%;transform:rotate(-2deg)}.cell .blob>.weapon{right:-9px;bottom:1px;width:24px;height:28px}.combatant .blob{width:65%;transform:rotate(-2deg)}.combatant .blob>.weapon{width:22px;height:25px}
-.laneAttack{position:absolute;inset:0 50% 0 0;background:transparent;z-index:4}.combatant{position:absolute;left:13%;bottom:8px;width:92px;height:94px;border-radius:23px;background:#283178;border:5px solid #4553a6;display:grid;place-items:center;transition:transform .2s}.combatant.empty{border-style:dashed;background:#34357b}.combatant.empty:after{content:"+";font-size:35px;color:#8b93e7}.combatant .lvl{position:absolute;top:1px;font-size:13px}.combatant .blob{width:72%;font-size:32px}.combatant .swordtag{position:absolute;top:-35px;left:0;font-size:17px;text-shadow:1px 2px #151544;white-space:nowrap}.health{position:absolute;top:-32px;right:-9px;color:#fff;font-size:20px;text-shadow:1px 2px #16164d;white-space:nowrap}.stage>.health{top:24px;right:20%;font-size:17px}.healthbar{position:absolute;top:-7px;left:0;right:0;height:6px;background:#181746;border-radius:5px;overflow:hidden}.stage>.healthbar{top:51px;left:53%;right:7%;height:7px}.healthbar i{display:block;height:100%;width:100%;background:#67f4b2;transition:width .2s}.boss{position:absolute;left:51%;bottom:8px;width:82px;height:94px;display:grid;place-items:center;transition:transform .15s,filter .15s}.bossBody{position:relative;width:68px;height:70px;margin-top:15px;border:5px solid #10133f;border-radius:38% 38% 28% 28%;background:linear-gradient(145deg,#18e1b2,#08a890);box-shadow:3px 4px #15164d}.bossBody:before{content:"";position:absolute;left:15px;top:16px;width:27px;height:24px;border:5px solid #10133f;border-radius:45%;background:#e3faff}.bossBody:after{content:"";position:absolute;left:23px;top:25px;width:13px;height:8px;border-radius:50%;background:#10133f;box-shadow:0 18px 0 -2px #10133f}.bossHorn{position:absolute;top:4px;left:21px;width:34px;height:23px;border-top:8px solid #10133f;border-radius:50%}.bossWeapon{position:absolute;right:-4px;top:1px;width:13px;height:67px;transform:rotate(13deg);border:4px solid #10133f;border-radius:7px;background:#b8c6d9}.bossWeapon:before{content:"";position:absolute;top:-17px;left:-7px;width:20px;height:19px;background:#b8c6d9;border:4px solid #10133f;clip-path:polygon(50% 0,100% 100%,0 100%)}.stage.attacking .boss{transform:translateX(-16px) rotate(-8deg);filter:drop-shadow(4px 4px 5px #ff5b6d)}.stage.attacking .combatant{transform:translateX(17px)}.stage.defending .boss{transform:translateY(-12px) rotate(8deg)}.stage.defeated .boss{opacity:.18;transform:translateY(22px) scale(.8)}.stage.down .combatant{transform:translateY(15px);opacity:.5}.chest{pointer-events:none}.stageStatus{left:7px;max-width:44%}.coinBurst{position:absolute;right:18%;top:16%;color:#ffe321;font-size:20px;text-shadow:0 0 8px #ffec52;animation:coinFly .8s ease-out forwards;pointer-events:none}.mergePop{animation:mergePop .35s ease-out}@keyframes coinFly{to{transform:translate(35px,-28px) scale(.5);opacity:0}}@keyframes mergePop{50%{transform:scale(1.16)}}
-@media(max-width:850px){.app{grid-template-columns:86px minmax(315px,1fr) minmax(300px,.88fr)}.rail{padding-inline:4px}.upgrade{width:75px}.center{padding-inline:10px}.right-head{padding-inline:12px}.boss{font-size:61px}.chest{transform:scale(.83);transform-origin:right bottom;right:2%}.combatant{width:78px;height:78px}.stage{min-height:142px}}
-@media(max-width:650px){.app{grid-template-columns:66px minmax(245px,1fr);grid-template-rows:auto auto}.rail{grid-row:1 / span 2;gap:6px}.meter{font-size:14px}.upgrade{width:58px;height:66px}.upgrade .uemoji{width:42px;height:40px;font-size:22px}.upgrade .tool{font-size:19px;right:1px}.upgrade .lvl{font-size:9px;gap:1px}.upgrade .lvl small{font-size:7px}.center{min-height:600px;padding:12px 8px}.money{height:60px}.coins{font-size:48px}.money>.coin{width:39px;height:39px}.board{gap:4px;margin-top:5px}.cell{border-width:4px;border-radius:19px}.cell .level{font-size:11px;top:3px}.weapon{font-size:22px;right:-8px}.summon{height:75px;width:84%;font-size:29px;border-width:6px;border-radius:23px}.summon .sample{width:48px;height:48px;font-size:24px}.summon .coin{width:34px;height:34px}.right{grid-column:2;padding-top:4px}.right-head{height:54px}.brand{font-size:18px}.stage{height:165px;min-height:0;margin-bottom:7px}.fightBtn{left:8%;width:42%}.combatant{width:72px;height:72px}.boss{font-size:58px;left:47%}.chest{width:66px;height:50px}.health{font-size:18px}.web{font-size:27px}.swordtag{font-size:16px;top:-33px}.stageStatus{font-size:9px}}
-@media(max-width:370px){.app{grid-template-columns:55px minmax(220px,1fr)}.upgrade{width:50px}.upgrade .tool{font-size:16px}.right-head{padding-inline:8px}.actions{gap:4px}.iconbtn{padding:6px 8px}}
-</style>
-<style>
-.setting select{background:#191a52;color:white;border:1px solid #7378c9;border-radius:9px;padding:7px 10px;font:inherit}.stage.shake{animation:laneShake .2s linear 2}@keyframes laneShake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}.app{height:100vh;min-height:560px}.rail{min-height:0}
-body[data-theme="ocean"]{background:#17526b}body[data-theme="ocean"] .app{background:#1f627c}body[data-theme="ocean"] .rail{background:#26728a;border-color:#164c66}body[data-theme="ocean"] .center{background:#1c536e}body[data-theme="ocean"] .right{background:#25657d}body[data-theme="ocean"] .cell{background:#245a78;border-color:#3b8cab}body[data-theme="ocean"] .stage{border-color:#153e59}body[data-theme="ocean"] .center:after{border-left-color:#205e79}
-body[data-theme="berry"]{background:#6b326f}body[data-theme="berry"] .app{background:#6b326f}body[data-theme="berry"] .rail{background:#773879;border-color:#4e2658}body[data-theme="berry"] .center{background:#532c69}body[data-theme="berry"] .right{background:#67316f}body[data-theme="berry"] .cell{background:#623673;border-color:#97539a}body[data-theme="berry"] .stage{border-color:#421d55}body[data-theme="berry"] .center:after{border-left-color:#602e70}
-@media(max-width:650px){.app{height:auto;min-height:100vh}.rail{height:100vh;max-height:100vh;position:sticky;top:0;align-self:start}}
-.board{width:min(100%,390px,calc(100vh - 245px))}.board-tools{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:8px;margin:-10px auto 12px;min-height:36px}.trashBtn,.trashCancel{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;padding:8px 12px;background:#28286b;border:1px solid #5759ac;font-size:13px}.trashBtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.trashBtn:disabled{opacity:.45;cursor:default}.trashCancel{background:#484889}.cell.trashMarked{background:#873c64;border-color:#ff7897;box-shadow:inset 0 0 0 3px #ffd6e2}.trashCount{font-size:12px;color:#ffb5c8}.confirmActions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.confirmActions button{border-radius:10px;padding:9px 14px}.confirmCancel{background:#28286b}.confirmDo{background:#ff7897}
-.stage.laneSelected{box-shadow:inset 0 0 0 3px #ffdf3b}.returnPal{position:absolute;z-index:6;left:7%;top:8px;background:#29296a;border:1px solid #656bc0;border-radius:8px;padding:5px 8px;font-size:11px}.returnPal:hover{background:#47478f}
-.summon{overflow:hidden;transform-origin:center center}.summon::after{content:"";position:absolute;z-index:0;inset:7px;border:2px solid #e8ffff;border-radius:20px;opacity:0;pointer-events:none}.summon .sample,.summon .price{position:relative;z-index:1}.summon.tapFx{animation:summonTap .58s cubic-bezier(.2,.8,.25,1)}.summon.tapFx::after{animation:summonRing .58s ease-out}.summon.tapFx .sample{animation:summonPalPop .58s cubic-bezier(.2,.8,.25,1)}.summon.tapFx .price .coin{animation:summonCoinSpin .58s cubic-bezier(.2,.8,.25,1)}@keyframes summonTap{0%{transform:scale(1) rotate(0);filter:brightness(1);box-shadow:0 9px 0 #15164d,0 12px #161752}18%{transform:scale(.94) rotate(-1.3deg);filter:brightness(1.18);box-shadow:0 4px 0 #15164d,0 7px 15px #59f3e488}57%{transform:scale(1.045) rotate(.7deg);filter:brightness(1.1);box-shadow:0 12px 0 #15164d,0 14px 24px #59f3e477}100%{transform:scale(1) rotate(0);filter:brightness(1);box-shadow:0 9px 0 #15164d,0 12px #161752}}@keyframes summonRing{0%{transform:scale(.72);opacity:.95}70%{transform:scale(1.06);opacity:.5}100%{transform:scale(1.16);opacity:0}}@keyframes summonPalPop{0%,100%{transform:scale(1) rotate(0)}26%{transform:scale(.86) rotate(-7deg)}58%{transform:scale(1.15) rotate(5deg)}}@keyframes summonCoinSpin{0%,100%{transform:rotateY(0) scale(1)}45%{transform:rotateY(180deg) scale(1.18)}75%{transform:rotateY(320deg) scale(.96)}}@media(prefers-reduced-motion:reduce){.summon.tapFx,.summon.tapFx::after,.summon.tapFx .sample,.summon.tapFx .price .coin{animation-duration:.01ms}}
-.rail{padding-bottom:100px}
-@media(max-width:920px){.app{display:flex;flex-direction:column;width:100%;height:auto;min-height:100vh;min-height:100svh;overflow:visible}.rail{height:88px;min-height:88px;max-height:88px;width:100%;position:sticky;top:0;align-self:stretch;z-index:10;flex:0 0 88px;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;padding:6px 8px 10px;border-right:0;border-bottom:3px solid #272869}.meter{position:sticky;left:0;z-index:4;flex:0 0 auto;margin:0;padding:6px;background:#383986;font-size:14px}.roster{width:max-content;flex:0 0 auto;flex-direction:row;align-items:center;gap:5px}.upgrade{flex:0 0 58px;width:58px;height:62px;border-radius:12px}.upgrade .uemoji{width:42px;height:40px;border-width:3px;font-size:20px}.upgrade .uemoji:before,.upgrade .uemoji:after{width:4px;height:5px}.upgrade .face{font-size:10px}.upgrade .weapon{width:20px;height:20px;right:-2px;bottom:2px}.upgrade .lvl{bottom:0;font-size:10px}.center{width:100%;min-width:0;overflow:visible;padding:12px 14px 22px}.center:after{display:none}.money{height:62px}.board{width:min(100%,calc(100vw - 28px),calc(100vh - 245px));margin:4px auto 22px;gap:5px}.cell{border-width:5px;border-radius:22px}.summon{height:82px}.board-tools{margin:-8px auto 12px}.right{width:100%;min-width:0;padding:8px 0 16px}.right-head{height:auto;min-height:60px;padding:7px 12px;gap:8px;flex-wrap:wrap}.brand{font-size:20px}.actions{gap:5px}.iconbtn{font-size:14px;padding:7px 8px;border-radius:10px}.stage{height:clamp(190px,30vh,230px);min-height:190px;max-height:none;margin-bottom:8px}.combatant{width:78px;height:78px;border-radius:20px}.combatant .blob{width:70%;font-size:26px}.swordtag{top:-36px;font-size:17px}.boss{font-size:62px;left:48%}.chest{width:68px;height:50px;right:4%;border-width:5px;border-radius:13px 13px 7px 7px}.chest:before{left:19px;right:19px;top:-5px;height:43px;border-left-width:5px;border-right-width:5px}.chest:after{left:27px;top:12px;width:9px;height:9px}.stageStatus{font-size:10px;max-width:37%}.health{font-size:18px}.stage>.healthbar{left:53%;right:6%;}.returnPal{left:5%;top:7px;padding:5px 7px;font-size:10px}.footer{padding:12px 6px}.modal{width:min(420px,100%)} }
-@media(max-width:420px){.right-head{justify-content:center}.brand{width:100%;text-align:center}.actions{width:100%;justify-content:center}.stage{height:205px;min-height:205px}.combatant{width:70px;height:70px}.combatant .blob{font-size:23px}.health{font-size:16px}.swordtag{font-size:15px}.stageStatus{max-width:34%}.trashBtn,.trashCancel{padding:7px 9px;font-size:12px}}
-</style>
-</head>
-<body>
-<main class="app">
-<aside class="rail" aria-label="Unlocked pals"><div class="meter"><span id="ownedCount">2</span>/100</div><div class="roster" id="roster"></div></aside>
- <section class="center" aria-label="Merge board"><div class="money"><span class="coins" id="coinCount">1,000</span><span class="coin" aria-label="coins"></span></div><div class="board" id="board" aria-label="Three by three merge board"></div><div class="board-tools" id="boardTools"><button class="trashBtn" id="trashToggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg><span>Trash pals</span></button><button class="trashBtn" id="trashDiscard" hidden disabled>Discard selected</button><span class="trashCount" id="trashCount" hidden></span><button class="trashCancel" id="trashCancel" hidden>Cancel</button></div><button class="summon" id="summon"><span class="sample"><span class="face">•ᴗ•</span></span><span class="price"><span id="summonCost">60</span><span class="coin" aria-label="coins"></span></span></button></section>
- <section class="right" aria-label="Battle stages"><header class="right-head"><div class="brand">Plimble &amp; Pals</div><div class="actions"><button class="iconbtn" id="tutorialBtn" aria-label="Start tutorial">Guide</button><button class="iconbtn" id="infoBtn" aria-label="Information">Info</button><button class="iconbtn" id="settingsBtn" aria-label="Settings">Settings</button></div></header><div id="stages"></div><footer class="footer">No account needed · <a href="https://astrobot63.github.io" target="_blank" rel="noopener noreferrer">astrobot63.github.io ↗</a></footer></section>
-</main>
-<div class="win-toast" id="toast" role="status"></div>
-<div class="modal-bg" id="settingsModal"><section class="modal"><div class="mhead"><h2>Settings</h2><button class="close" data-close="settingsModal" aria-label="Close">×</button></div><div class="setting"><div>Background music<small>Original, gentle game loop</small></div><button class="toggle" id="musicToggle" aria-label="Toggle background music"></button></div><div class="setting"><div>Music volume<small>Adjust the background loop</small></div><input type="range" id="musicVolume" min="0" max="100" value="28"></div><div class="setting"><div>Sound effects<small>Merge, attack, win and coin sounds</small></div><button class="toggle on" id="sfxToggle" aria-label="Toggle sound effects"></button></div><div class="setting"><div>Effects volume<small>Adjust game sound effects</small></div><input type="range" id="sfxVolume" min="0" max="100" value="55"></div><div class="setting"><div>Motion<small>Show battle animations</small></div><button class="toggle on" id="motionToggle" aria-label="Toggle motion"></button></div><div class="setting"><div>Screen shake<small>Brief shake when a hit lands</small></div><button class="toggle on" id="shakeToggle" aria-label="Toggle screen shake"></button></div><div class="setting"><div>Board glow<small>Set the selected tile highlight</small></div><input type="range" id="glow" min="0" max="100" value="50"></div><div class="setting"><div>Color theme<small>Change the game colors</small></div><select id="theme"><option value="classic">Plum</option><option value="ocean">Ocean</option><option value="berry">Berry</option></select></div><div class="setting"><div>Start over<small>Reset pals, coins and boss progress</small></div><button class="reset" id="reset">Reset</button></div><button class="tutorialBtn" id="tutorialFromSettings">Start the guide</button></section></div>
-<div class="modal-bg" id="confirmModal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText"><div class="mhead"><h2 id="confirmTitle">Are you sure?</h2><button class="close" id="confirmClose" aria-label="Cancel">×</button></div><p id="confirmText"></p><div class="confirmActions"><button class="confirmCancel" id="confirmCancel">Cancel</button><button class="confirmDo" id="confirmDo">Confirm</button></div></section></div>
-<div class="modal-bg" id="infoModal"><section class="modal"><div class="mhead"><h2>How to play</h2><button class="close" data-close="infoModal" aria-label="Close">×</button></div><p>Merge two matching pals on the board to create a stronger pal. There are 100 pal levels, each with a stronger weapon and stronger attacks. Attack values appear while a pal is fighting.</p><p>Summons cost 10 coins per summon level. Through highest Level 6, you summon Level 1 for 10 coins. At Level 7, summons become Level 2 for 20 coins; at Level 8, Level 3 for 30 coins; each level after that adds 10 coins.</p><p>Tap a battle lane to send a board pal to that boss. Different lanes can fight independently. While a pal fights, select a same-level pal and tap its lane to merge and raise its attack, or select a different-level pal and tap its lane to switch fighters. Press Return pal to pause a fight and return the fighter; the boss keeps its current HP. Tap one occupied lane, then another, to swap fighters while boss HP stays with its lane. After a boss is defeated, the pal returns automatically. Stronger bosses reward more coins. Progress saves in this browser; no account is needed.</p></section></div>
-<div class="tutorialShade" id="tutorialShade"></div><section class="tutorialCard" id="tutorialCard" aria-live="polite" hidden><h2 id="tutorialTitle"></h2><p id="tutorialText"></p><div class="tControls"><button class="skip" id="tutorialSkip">Skip guide</button><span class="tCount" id="tutorialCount"></span><button id="tutorialNext">Next</button></div></section><div class="tutorialAuto" id="tutorialAuto" hidden>Guide paused <button id="resumeGuide">Resume</button></div>
-<script>
-(()=>{
-const starterPals=[{color:'#55e9ee',weapon:'Twig club',name:'Twig'},{color:'#72e65a',weapon:'Dagger',name:'Dagger'},{color:'#fa70dd',weapon:'Hammer',name:'Hammer'},{color:'#ffd343',weapon:'Bow',name:'Bow'},{color:'#f15251',weapon:'Blaster',name:'Blaster'},{color:'#a986ec',weapon:'Flame staff',name:'Flame'},{color:'#ff963c',weapon:'Axe',name:'Axe'},{color:'#a5aabb',weapon:'Spark rod',name:'Spark'},{color:'#5bd8f0',weapon:'Shield',name:'Shield'},{color:'#3477fa',weapon:'Trident',name:'Trident'},{color:'#d1e82f',weapon:'Blade',name:'Blade'},{color:'#ed9bba',weapon:'Burst pack',name:'Burst'},{color:'#81efb0',weapon:'Longbow',name:'Longbow'}];
-const pals=Array.from({length:100},(_,i)=>{if(i<starterPals.length)return starterPals[i];let hue=(i*137.508)%360,base=starterPals[i%starterPals.length],tier=Math.floor(i/starterPals.length)+1;return {color:`hsl(${hue} 82% 62%)`,weapon:`${base.weapon} Mk ${tier}`,name:`Pal ${i+1}`}});
-const baseBoard=[1,1,0,0,0,0,0,0,0],baseCoins=1000;let board=baseBoard.slice(),lanePals=[0,0,0],laneSlots=[null,null,null],laneBusy=[false,false,false],laneLoops=[null,null,null],laneHp=[null,null,null],coins=baseCoins,wins=0,waves=[0,0,0],selected=-1,selectedLane=-1,trashMode=false,trashSelection=new Set(),pendingAction=null,motion=true,shakeEnabled=true,musicEnabled=false,sfxEnabled=true,musicVolume=.28,sfxVolume=.55,themeName='classic',audioCtx=null,musicTimer=null,musicNote=0,lastAttackSound=0,rosterPick=1,guideStep=-1;const $=(s,root=document)=>root.querySelector(s);const $all=s=>[...document.querySelectorAll(s)];
-function save(){try{localStorage.setItem('plimbleSaveV2',JSON.stringify({board,lanePals,laneSlots,laneHp,coins,wins,waves}))}catch{}}
-function load(){try{let d=JSON.parse(localStorage.getItem('plimbleSaveV2'));if(!d){let old=JSON.parse(localStorage.getItem('plimbleSave'));if(old&&Array.isArray(old.board)){board=baseBoard.slice();coins=baseCoins;wins=0;waves=[0,0,0];lanePals=[0,0,0];laneSlots=[null,null,null];return}}if(d&&Array.isArray(d.board)&&d.board.length===9){board=d.board.map(v=>Math.max(0,Math.min(pals.length,Number(v)||0)));coins=Math.max(0,Number(d.coins)||0);wins=Math.max(0,Number(d.wins)||0);waves=Array.isArray(d.waves)?[0,1,2].map(i=>Math.max(0,Number(d.waves[i])||0)):[0,0,0];lanePals=Array.isArray(d.lanePals)?[0,1,2].map(i=>Math.max(0,Math.min(pals.length,Number(d.lanePals[i])||0))):[0,0,0];laneSlots=Array.isArray(d.laneSlots)?[0,1,2].map(i=>Number.isInteger(d.laneSlots[i])?d.laneSlots[i]:null):[null,null,null];laneHp=Array.isArray(d.laneHp)?[0,1,2].map(i=>d.laneHp[i]==null?null:Math.max(0,Number(d.laneHp[i])||0)):[null,null,null];if(!Array.isArray(d.laneSlots)){for(let i=0;i<3;i++){if(lanePals[i]){let slot=board.indexOf(0);if(slot>=0){board[slot]=lanePals[i];lanePals[i]=0}}}}}}catch{}}
-function compact(n,threshold=1000){n=Math.floor(Math.max(0,n));if(n<threshold)return n.toLocaleString('en-US');let suffix=['k','m','b','t','qa','qi','sx','sp','oc','no','dc','ud','dd','td','qad','qid','sxd','spd','ocd','nod','vg'],i=0,value=n;while(value>=1000&&i<suffix.length){value/=1000;i++}let rounded=Number(value.toPrecision(3));if(rounded>=1000&&i<suffix.length){rounded=Number((value/1000).toPrecision(3));i++}return `${rounded}${suffix[Math.min(i-1,suffix.length-1)]}`}
-function fmt(n){return compact(n,1000)}function fmtBoss(n){return compact(n,100000)}
-function attackPower(level){return Math.max(1,Math.round(100*Math.pow(1.65,level-5)))}
-function fmtAttack(level){return compact(attackPower(level),1000)}
-function saveSettings(){try{localStorage.setItem('plimbleSettings',JSON.stringify({musicEnabled,sfxEnabled,motion,shakeEnabled,musicVolume,sfxVolume,themeName,glow:$('#glow')?.value||50}))}catch{}}
-function loadSettings(){try{let s=JSON.parse(localStorage.getItem('plimbleSettings'));if(s){musicEnabled=!!s.musicEnabled;sfxEnabled=s.sfxEnabled!==false;motion=s.motion!==false;shakeEnabled=s.shakeEnabled!==false;musicVolume=Math.max(0,Math.min(1,Number(s.musicVolume)||0));sfxVolume=Math.max(0,Math.min(1,Number(s.sfxVolume)||0));themeName=['classic','ocean','berry'].includes(s.themeName)?s.themeName:'classic';if($('#glow'))$('#glow').value=s.glow??50}}catch{}}
-function audio(){let C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
-function tone(freq,duration,type,volume,delay=0){let ctx=audio();if(!ctx)return;let start=ctx.currentTime+delay,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,start);gain.gain.setValueAtTime(.0001,start);gain.gain.linearRampToValueAtTime(Math.max(.0001,volume),start+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+duration+.03)}
-function sound(kind){if(!sfxEnabled)return;if(kind==='attack'){let now=performance.now();if(now-lastAttackSound<620)return;lastAttackSound=now;tone(155,.11,'triangle',sfxVolume*.07);return}if(kind==='merge'){tone(390,.12,'triangle',sfxVolume*.16);tone(590,.16,'triangle',sfxVolume*.14,.08)}else if(kind==='coin'){tone(920,.09,'sine',sfxVolume*.16);tone(1320,.12,'sine',sfxVolume*.12,.075)}else if(kind==='win'){tone(523,.16,'triangle',sfxVolume*.12);tone(659,.17,'triangle',sfxVolume*.13,.13);tone(784,.22,'triangle',sfxVolume*.14,.27)}}
-function startMusic(){
- if(musicTimer||!musicEnabled)return;
- const scale=[261.63,293.66,349.23,392,440,523.25,587.33,698.46],roots=[0,3,5,2,4,1,6,3,5,2,0,4,6,1,3,0],phrase=[5,6,7,6,4,3,2,4,5,3,1,2,4,6,5,3,2,4,5,7,6,4,3,1,2,5,4,3,6,7,5,4];
- musicTimer=setInterval(()=>{if(!musicEnabled){stopMusic();return}let step=musicNote%128,bar=Math.floor(step/8),beat=step%8,root=roots[bar%roots.length];if(beat===0){tone(scale[root]/2,1.7,'triangle',musicVolume*.075);tone(scale[root],2.1,'sine',musicVolume*.022);tone(scale[(root+2)%8],1.9,'sine',musicVolume*.018,.025);tone(scale[(root+4)%8],1.8,'sine',musicVolume*.016,.05);tone(72,.14,'sine',musicVolume*.028)}if(beat===2||beat===5||beat===7){let note=phrase[(bar*2+(beat===2?0:beat===5?1:2))%phrase.length];tone(scale[note],.29,'triangle',musicVolume*.07)}if(beat===4)tone(1100,.045,'sine',musicVolume*.012);musicNote++},315)
+.upgrade {
+  height:66px;
+  margin:0
 }
-function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
-function applyTheme(){document.body.dataset.theme=themeName}
-function syncSettings(){for(let [id,on] of [['musicToggle',musicEnabled],['sfxToggle',sfxEnabled],['motionToggle',motion],['shakeToggle',shakeEnabled]])$('#'+id).classList.toggle('on',on);$('#musicVolume').value=Math.round(musicVolume*100);$('#sfxVolume').value=Math.round(sfxVolume*100);$('#theme').value=themeName;$('#board').style.filter=`drop-shadow(0 0 ${Number($('#glow').value)/10}px #58eaff)`;applyTheme();if(musicEnabled)startMusic();else stopMusic()}
-function maxLevel(){return Math.max(0,...board,...lanePals)}function weaponLevel(l){return pals[Math.max(0,Math.min(l-1,pals.length-1))]}
-function weaponIcon(level){let index=Math.min(pals.length,Math.max(1,level))-1,i=index%13,tier=Math.floor(index/13),shapes=[`<path d="M8 27 25 10l5 5-17 17z" fill="#8c5a32"/><path d="m23 12 4-5 6 7-5 5z" fill="#c98c4d"/>`,`<path d="m19 4 9 9-11 13-5-5z" fill="#d7efff"/><path d="m15 22 7 7-4 4-7-7z" fill="#693c9a"/><path d="m13 28-2 5" stroke="#252047" stroke-width="3"/>`,`<path d="M18 18 8 8l6-6 10 10z" fill="#e8a7db"/><path d="m17 17 7-7 7 7-7 7z" fill="#d9ecff"/><path d="m21 22-7 10" stroke="#76522e" stroke-width="4"/>`,`<path d="M8 5q24 9 0 27" fill="none" stroke="#82512b" stroke-width="4"/><path d="M9 8 27 27" stroke="#ffe7a1" stroke-width="2"/><path d="m24 26 8 5-4-9z" fill="#d8efff"/>`,`<path d="M7 19h22v9H7z" fill="#596d84"/><path d="M12 14h13v5H12z" fill="#9db5d1"/><path d="M14 28v5h9v-5" fill="#b35f75"/><circle cx="18" cy="18" r="3" fill="#70e7ff"/>`,`<path d="M18 3C5 17 12 22 7 27c8 5 19 0 15-8 8-7 3-13-4-16z" fill="#ffa451"/><path d="M18 12c-5 7-2 10-5 13 7 1 11-4 8-8z" fill="#fff078"/>`,`<path d="M10 17 4 13l9-2 5-8 5 8 9 2-7 7 1 10-8-5-8 5z" fill="#d4e5ff" stroke="#35456f" stroke-width="2"/>`,`<path d="m11 5 18 18-5 7L6 12z" fill="#a4aebb"/><path d="m17 12 6-6 7 6-6 6z" fill="#f2d8ff"/><path d="m7 7 5 5" stroke="#3d4566" stroke-width="3"/>`,`<path d="M18 4 6 10v11q4 8 12 11 8-3 12-11V10z" fill="#7ddafa" stroke="#26436d" stroke-width="3"/><path d="m12 15 12 9m0-9-12 9" stroke="#fff" stroke-width="3"/>`,`<path d="M18 3 5 16l7 2-2 13 16-18-8-1z" fill="#ffe260" stroke="#273459" stroke-width="3"/>`,`<path d="m18 3 7 8-7 7-7-7z" fill="#d8f3ff"/><path d="m18 18 0 14" stroke="#563b7f" stroke-width="4"/><path d="m5 9 6 2m20-2-6 2" stroke="#9ff7ff" stroke-width="3"/>`,`<path d="m8 12 20 0v17H8z" fill="#ef788d"/><path d="m11 7 15 0 2 5H9z" fill="#ffd67d"/><path d="m16 7 3-4 3 4" fill="none" stroke="#202047" stroke-width="2"/>`,`<path d="M27 4Q8 7 8 27" fill="none" stroke="#9c6939" stroke-width="4"/><path d="M26 5Q31 23 8 27" fill="none" stroke="#fff0ae" stroke-width="2"/><path d="m8 27-5 5m5-5 6 4" stroke="#283451" stroke-width="2"/>`];return `<span class="weapon" role="img" aria-label="${pals[index].weapon}"><svg viewBox="0 0 36 36" aria-hidden="true">${shapes[i]}${tier?`<circle cx="30" cy="6" r="5" fill="#ffe645" stroke="#11113f" stroke-width="1.5"/><text x="30" y="8.5" text-anchor="middle" font-size="6" font-weight="900" fill="#171447">${tier+1}</text>`:""}</svg></span>`}
-function palMarkup(l,cls='blob'){let p=weaponLevel(l);return `<span class="${cls}" style="background:${p.color}"><span class="face">•ᴗ•</span>${weaponIcon(l)}</span>`}
-function renderRoster(){let el=$('#roster');el.innerHTML='';for(let i=1;i<=pals.length;i++){let b=document.createElement('button');let unlocked=maxLevel()>=i;b.className='upgrade'+(unlocked?'':' locked')+(rosterPick===i?' active':'');b.title=unlocked?`Level ${i}: ${pals[i-1].name}, ${pals[i-1].weapon}`:`Level ${i} locked`;b.setAttribute('aria-label',b.title);b.innerHTML=`<span class="uemoji" style="background:${pals[i-1].color}"><span class="face">•ᴗ•</span></span>${weaponIcon(i)}<span class="lvl">LVL ${i}</span>`;if(unlocked)b.onclick=()=>{rosterPick=i;renderRoster();toast(`Level ${i} ${pals[i-1].name}`)};el.appendChild(b)}$('#ownedCount').textContent=Math.min(pals.length,maxLevel())}
-function summonInfo(){let highest=maxLevel();let level=highest>=7?Math.min(pals.length,highest-5):1;return {level,cost:level*10}}
-function syncTrashControls(){$('#trashToggle').hidden=trashMode;$('#trashDiscard').hidden=!trashMode;$('#trashCancel').hidden=!trashMode;$('#trashCount').hidden=!trashMode;$('#trashDiscard').disabled=!trashSelection.size;$('#trashCount').textContent=`${trashSelection.size} selected`;$('#trashToggle').setAttribute('aria-pressed',String(trashMode));$('#board').classList.toggle('trashMode',trashMode)}
-function renderBoard(){let el=$('#board');el.innerHTML='';board.forEach((v,i)=>{let c=document.createElement('button');c.className='cell'+(selected===i?' selected':'')+(!v&&laneSlots.includes(i)?' reserved':'')+(trashSelection.has(i)?' trashMarked':'');c.setAttribute('aria-label',v?`Level ${v} pal${trashSelection.has(i)?', selected to discard':''}, ${weaponLevel(v).weapon}`:laneSlots.includes(i)?'Pal returning to this tile after its fight':'Empty board cell');if(v)c.innerHTML=`<span class="level">LVL ${v}</span>${palMarkup(v)}`;c.onclick=()=>pick(i);el.appendChild(c)});$('#coinCount').textContent=fmt(coins);let summon=summonInfo();$('#summonCost').textContent=summon.cost;$('#summon').setAttribute('aria-label',`Summon level ${summon.level} pal for ${summon.cost} coins`);syncTrashControls();renderRoster();renderStages()}
-function laneStats(i){let rawLevel=[1,2,4][i]+waves[i]*2+Math.floor(wins/4),level=Math.min(pals.length,rawLevel),hp=Math.round(30*Math.pow(1.65,rawLevel-1)),power=12+level*7,reward=Math.round(35*Math.pow(1.55,rawLevel-1));return {level,hp,power,reward}}
-function makeStage(i){let st=laneStats(i),lv=lanePals[i],hp=laneHp[i]==null?st.hp:Math.min(st.hp,laneHp[i]),fill=st.hp?Math.max(0,Math.min(100,hp/st.hp*100)):100,s=document.createElement('div');s.className='stage'+(selectedLane===i?' laneSelected':'');s.dataset.stage=i;let unit=lv?`<div class="combatant"><span class="lvl">LVL ${lv}</span>${palMarkup(lv)}</div>`:`<div class="combatant empty"><span class="swordtag">Tap to send</span></div>`,returnButton=lv?`<button class="returnPal" data-return="${i}" aria-label="Return pal from lane ${i+1} to the board">Return pal</button>`:'';s.innerHTML=`<span class="web"></span><span class="web left"></span><button class="laneAttack" aria-label="${lv?'Select or swap this fighter':'Send a selected pal to stage '+(i+1)}" data-fight="${i}"></button>${returnButton}${unit}<span class="health">${fmtBoss(hp)} HP</span><span class="healthbar"><i style="width:${fill}%"></i></span><span class="boss"><span class="bossHorn"></span><span class="bossBody"></span><span class="bossWeapon"></span></span><div class="chest" aria-hidden="true"></div><span class="stageStatus"><b>REWARD ${fmt(st.reward)}</b><br>${lv?'Pal assigned to this lane':'Send a pal to attack'}</span>`;s.querySelector('[data-fight]').onclick=()=>attack(i);s.querySelector('[data-return]')?.addEventListener('click',e=>{e.stopPropagation();returnFighter(i)});return s}
-function renderStages(){let el=$('#stages');for(let i=0;i<3;i++){if(laneBusy[i]&&el.children[i])continue;let stage=makeStage(i),old=el.children[i];if(old)old.replaceWith(stage);else el.appendChild(stage)}while(el.children.length>3)el.lastElementChild.remove()}
-function updateLaneSelection(){$all('.stage').forEach((stage,i)=>stage.classList.toggle('laneSelected',i===selectedLane))}
-function refreshFighter(i){let stage=$all('.stage')[i],level=lanePals[i];if(!stage||!level)return;let ally=$('.combatant',stage);ally.classList.remove('empty');ally.innerHTML=`<span class="lvl">LVL ${level}</span>${palMarkup(level)}${laneBusy[i]?`<span class="swordtag">${fmtAttack(level)} ATK</span>`:''}`;if(laneBusy[i])stage.querySelector('.stageStatus').innerHTML='<b>FIGHT!</b><br>Your pal attacks'}
-function returnFighter(i){let stage=$all('.stage')[i];if(!lanePals[i]||!laneBusy[i]||stage?.classList.contains('defeated'))return;if(laneLoops[i])clearInterval(laneLoops[i]);laneLoops[i]=null;laneBusy[i]=false;returnLanePal(i);if(selectedLane===i)selectedLane=-1;save();renderBoard();toast('Your pal returned to the board. This boss keeps its current health.')}
-function selectLane(i){if(!lanePals[i]){selectedLane=-1;updateLaneSelection();toast('Send a pal to this lane before rearranging fighters.');return}if(selectedLane===i){selectedLane=-1;updateLaneSelection();return}if(selectedLane<0){selectedLane=i;updateLaneSelection();toast('Lane selected. Tap another lane with a pal to swap them.');return}let from=selectedLane;if(!lanePals[from]){selectedLane=i;updateLaneSelection();return}[lanePals[from],lanePals[i]]=[lanePals[i],lanePals[from]];[laneSlots[from],laneSlots[i]]=[laneSlots[i],laneSlots[from]];selectedLane=-1;refreshFighter(from);refreshFighter(i);updateLaneSelection();save();toast('Pals swapped lanes. Boss health stays with each lane.')}
-function toast(s){let t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.id);toast.id=setTimeout(()=>t.classList.remove('show'),1700)}
-function pick(i){if(trashMode){if(!board[i]){toast('Choose a pal on the board to discard.');return}if(trashSelection.has(i))trashSelection.delete(i);else trashSelection.add(i);renderBoard();return}selectedLane=-1;updateLaneSelection();if(!board[i]){if(selected>=0&&!laneSlots.includes(i)){board[i]=board[selected];board[selected]=0;selected=-1;renderBoard();save();return}toast(laneSlots.includes(i)?'Your pal will return to this tile after the fight.':'Empty tile. Use Summon to add a pal.');return}if(selected<0){selected=i;renderBoard();return}if(selected===i){selected=-1;renderBoard();return}if(board[selected]===board[i]){if(board[i]>=pals.length){selected=-1;renderBoard();toast(`Level ${pals.length} is the highest pal level.`);return}let next=board[i]+1;board[i]=next;board[selected]=0;selected=-1;renderBoard();save();sound('merge')}else{let from=selected;[board[from],board[i]]=[board[i],board[from]];selected=-1;renderBoard();save()}}
-function summon(){if(trashMode){toast('Finish or cancel trash selection first.');return}let slot=board.findIndex((v,i)=>v===0&&!laneSlots.includes(i));if(slot<0){toast('Board full. Merge pals to make room.');return}let offer=summonInfo();if(coins<offer.cost){toast(`Level ${offer.level} summon costs ${offer.cost} coins.`);return}coins-=offer.cost;board[slot]=offer.level;save();renderBoard()}
-function returnLanePal(i){if(!lanePals[i])return;let slot=laneSlots[i];if(slot==null||board[slot]!==0)slot=board.findIndex((v,j)=>v===0&&!laneSlots.includes(j));if(slot>=0)board[slot]=lanePals[i];lanePals[i]=0;laneSlots[i]=null}
-function attack(i){
- if(trashMode){toast('Finish or cancel trash selection first.');return}
- if(laneBusy[i]){let stage=$all('.stage')[i];if(stage?.classList.contains('defeated')){toast('Boss defeated. Your pal is returning.');return}if(selected>=0&&board[selected]){let incoming=board[selected],current=lanePals[i];if(incoming===current&&current<pals.length){board[selected]=0;lanePals[i]++;selected=-1;refreshFighter(i);save();renderBoard();sound('merge');toast(`Pal merged to Level ${lanePals[i]}. Attack increased!`)}else if(incoming!==current){board[selected]=current;lanePals[i]=incoming;selected=-1;selectedLane=-1;refreshFighter(i);save();renderBoard();toast(`Level ${current} pal returned to the board. Level ${incoming} took over this fight.`)}else{selected=-1;renderBoard();toast(`Level ${pals.length} is the highest pal level.`)}return}selectLane(i);return}
- let st=laneStats(i),boardLevel=Math.max(0,...board);if(!boardLevel){toast('Summon a pal before attacking.');return}let chosen=selected>=0&&board[selected]?selected:-1,slot=chosen>=0?chosen:board.findIndex(v=>v===boardLevel);lanePals[i]=board[slot];laneSlots[i]=slot;board[slot]=0;selected=-1;selectedLane=-1;laneHp[i]=laneHp[i]==null?st.hp:Math.min(st.hp,laneHp[i]);updateLaneSelection();save();renderBoard();let stage=$all('.stage')[i],ally=$('.combatant',stage),lv=lanePals[i],tick=0;laneBusy[i]=true;ally.classList.remove('empty');ally.innerHTML=`<span class="lvl">LVL ${lv}</span>${palMarkup(lv)}<span class="swordtag">${fmtAttack(lv)} ATK</span>`;stage.querySelector('.stageStatus').innerHTML='<b>FIGHT!</b><br>Your pal attacks';toast('Battle started. Your pal attacks automatically.');sound('attack');
- laneLoops[i]=setInterval(()=>{tick++;if(motion)stage.classList.toggle('attacking');if(shakeEnabled){stage.classList.add('shake');setTimeout(()=>stage.classList.remove('shake'),180)}sound('attack');laneHp[i]=Math.max(0,laneHp[i]-attackPower(lanePals[i]));let bar=$('.stage>.healthbar i',stage);if(bar)bar.style.width=`${laneHp[i]/st.hp*100}%`;let h=$('.health',stage);if(h)h.textContent=`${fmtBoss(laneHp[i])} HP`;save();if(laneHp[i]<=0){clearInterval(laneLoops[i]);laneLoops[i]=null;stage.classList.remove('attacking','defending');stage.classList.add('defeated');let reward=st.reward;coins+=reward;wins++;waves[i]++;laneHp[i]=null;sound('win');sound('coin');let burst=document.createElement('span');burst.className='coinBurst';burst.textContent=`+${fmt(reward)}`;stage.appendChild(burst);save();toast(`Boss defeated! +${fmt(reward)} coins`);setTimeout(()=>{returnLanePal(i);laneBusy[i]=false;if(selectedLane===i)selectedLane=-1;updateLaneSelection();save();if(stage.isConnected)renderBoard()},700)}},520)
+.upgrade .uemoji {
+  width:45px;
+  height:43px;
+  border-width:3px;
+  transform:translateX(-5px)
 }
-const steps=[{target:'.money',title:'Coins',text:'Your balance is here. You start with 1,000 coins. A summon costs 10 coins per summon level.'},{target:'#roster',title:'Unlocked pals',text:'This sidebar shows every pal level you have unlocked, out of 100. Each level has a stronger weapon.'},{target:'#board',title:'Merge board',text:'Tap a pal, then tap another at the same level. They merge into the next level and unlock its better weapon and stronger attack.'},{target:'#summon',title:'Summon a pal',text:'Summons cost 10 coins per summon level. Summons stay Level 1 through your highest Level 6; at Level 7 you summon Level 2 for 20 coins, at Level 8 Level 3 for 30, and so on.'},{target:'.laneAttack',title:'Send a pal to battle',text:'Select the pal you want, then tap a lane. Different lanes can fight at the same time. Any level can fight any boss; weaker pals deal less damage. Use Return pal to pause a fight and return its fighter; the boss keeps its remaining HP. Tap one occupied lane and then another to swap the fighters without swapping boss health. Select a matching level pal from the grid and tap an active lane to merge it into the fighter and raise its attack. Select a different-level pal and tap an active lane to switch fighters. Board pals can be moved by selecting one and tapping an empty or occupied tile. Use Trash pals to select board pals to discard; confirm before they are removed. After each fight, that pal returns to its tile.'},{target:'.chest',title:'Boss reward',text:'The chest marks a lane reward. Boss HP ramps up quickly with boss level. Defeating one pays coins automatically, with larger rewards for stronger bosses.'},{target:'#settingsBtn',title:'Settings',text:'Set music and sound effects separately, adjust their volumes, choose a color theme, and tune motion, screen shake, or board glow.'},{target:'#infoBtn',title:'Info and help',text:'The Info button explains the rules. Your progress saves in this browser; no login is needed.'}];
-function showGuide(i){guideStep=i;$all('.tutorialTarget').forEach(x=>x.classList.remove('tutorialTarget'));if(i<0||i>=steps.length){guideStep=-1;$('#tutorialCard').hidden=true;$('#tutorialShade').classList.remove('open');$('#tutorialAuto').hidden=true;return}let step=steps[i],target=$(step.target);$('#tutorialTitle').textContent=step.title;$('#tutorialText').textContent=step.text;$('#tutorialCount').textContent=`${i+1} of ${steps.length}`;$('#tutorialNext').textContent=i===steps.length-1?'Done':'Next';$('#tutorialCard').hidden=false;$('#tutorialShade').classList.add('open');if(target){target.classList.add('tutorialTarget');target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}}
-function startGuide(){modal('settingsModal',false);modal('infoModal',false);$('#tutorialAuto').hidden=true;showGuide(0)}$('#tutorialBtn').onclick=startGuide;$('#tutorialFromSettings').onclick=startGuide;$('#tutorialNext').onclick=()=>showGuide(guideStep+1);$('#tutorialSkip').onclick=()=>showGuide(-1);$('#tutorialShade').onclick=()=>{if(guideStep>=0){$('#tutorialCard').hidden=true;$('#tutorialAuto').hidden=false;$('#tutorialShade').classList.remove('open');$all('.tutorialTarget').forEach(x=>x.classList.remove('tutorialTarget'))}};$('#resumeGuide').onclick=()=>showGuide(Math.max(0,guideStep));
-function modal(id,on){$('#'+id).classList.toggle('open',on)}
-function askConfirm(action){pendingAction=action;if(action==='trash'){let count=trashSelection.size;$('#confirmTitle').textContent='Discard selected pals?';$('#confirmText').textContent=`This will permanently discard ${count} ${count===1?'pal':'pals'}. You will not get coins for them.`;$('#confirmDo').textContent=`Discard ${count} ${count===1?'pal':'pals'}`}else{$('#confirmTitle').textContent='Reset all progress?';$('#confirmText').textContent='This will reset your pals, coins, and boss progress. This cannot be undone.';$('#confirmDo').textContent='Reset game'}modal('confirmModal',true)}
-function cancelConfirm(){pendingAction=null;modal('confirmModal',false)}
-function runConfirm(){let action=pendingAction;pendingAction=null;modal('confirmModal',false);if(action==='trash'){let discarded=[...trashSelection].filter(i=>board[i]&&!laneSlots.includes(i));discarded.forEach(i=>board[i]=0);trashSelection.clear();trashMode=false;selected=-1;save();renderBoard();toast(`Discarded ${discarded.length} ${discarded.length===1?'pal':'pals'}.`)}else if(action==='reset'){if(laneBusy.some(Boolean)){toast('Wait for all battles to finish before resetting.');return}board=baseBoard.slice();lanePals=[0,0,0];laneSlots=[null,null,null];laneHp=[null,null,null];laneLoops=[null,null,null];coins=baseCoins;wins=0;waves=[0,0,0];selected=-1;selectedLane=-1;trashMode=false;trashSelection.clear();save();renderBoard();modal('settingsModal',false);toast('Progress reset.')}}
-$('#summon').onclick=summon;$('#trashToggle').onclick=()=>{trashMode=true;trashSelection.clear();selected=-1;selectedLane=-1;updateLaneSelection();renderBoard()};$('#trashDiscard').onclick=()=>{if(trashSelection.size)askConfirm('trash')};$('#trashCancel').onclick=()=>{trashMode=false;trashSelection.clear();selected=-1;selectedLane=-1;updateLaneSelection();renderBoard()};$('#reset').onclick=()=>askConfirm('reset');$('#confirmDo').onclick=runConfirm;$('#confirmCancel').onclick=cancelConfirm;$('#confirmClose').onclick=cancelConfirm;$('#settingsBtn').onclick=()=>modal('settingsModal',true);$('#infoBtn').onclick=()=>modal('infoModal',true);$all('[data-close]').forEach(b=>b.onclick=()=>modal(b.dataset.close,false));$all('.modal-bg').forEach(m=>m.onclick=e=>{if(e.target===m){m.classList.remove('open');if(m.id==='confirmModal')pendingAction=null}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){$all('.modal-bg').forEach(x=>x.classList.remove('open'));pendingAction=null;if(guideStep>=0)showGuide(-1)}});
-$('#musicToggle').onclick=()=>{musicEnabled=!musicEnabled;syncSettings();saveSettings();if(musicEnabled){audio();startMusic()}else stopMusic()};$('#sfxToggle').onclick=()=>{sfxEnabled=!sfxEnabled;syncSettings();saveSettings();if(sfxEnabled)sound('coin')};$('#motionToggle').onclick=()=>{motion=!motion;syncSettings();saveSettings()};$('#shakeToggle').onclick=()=>{shakeEnabled=!shakeEnabled;syncSettings();saveSettings()};$('#musicVolume').oninput=e=>{musicVolume=Number(e.target.value)/100;saveSettings()};$('#sfxVolume').oninput=e=>{sfxVolume=Number(e.target.value)/100;saveSettings()};$('#glow').oninput=e=>{$('#board').style.filter=`drop-shadow(0 0 ${Number(e.target.value)/10}px #58eaff)`;saveSettings()};$('#theme').onchange=e=>{themeName=e.target.value;applyTheme();saveSettings()};loadSettings();syncSettings();load();for(let i=0;i<3;i++)returnLanePal(i);save();renderBoard();if(musicEnabled)document.addEventListener('pointerdown',()=>{if(musicEnabled)startMusic()},{once:true});if(!localStorage.getItem('plimbleTutorialSeen')){localStorage.setItem('plimbleTutorialSeen','yes');setTimeout(startGuide,350)}
+.upgrade .weapon {
+  right:8px;
+  bottom:14px;
+  width:20px;
+  height:24px;
+  filter:drop-shadow(1px 1px #101139)
+}
+.upgrade .lvl {
+  bottom:-1px;
+  font-size:11px;
+  display:flex;
+  gap:3px;
+  align-items:center
+}
+.upgrade .lvl small {
+  font-size:9px;
+  color:#fff
+}
+.blob {
+  overflow:visible
+}
+.blob>.weapon {
+  right:-7px;
+  bottom:2px;
+  width:22px;
+  height:25px;
+  filter:drop-shadow(1px 1px #111143)
+}
+.cell.reserved {
+  border-style:dashed;
+  opacity:.75
+}
+.cell .blob {
+  width:69%;
+  transform:rotate(-2deg)
+}
+.cell .blob>.weapon {
+  right:-9px;
+  bottom:1px;
+  width:24px;
+  height:28px
+}
+.combatant .blob {
+  width:65%;
+  transform:rotate(-2deg)
+}
+.combatant .blob>.weapon {
+  width:22px;
+  height:25px
+}
+.laneAttack {
+  position:absolute;
+  inset:0 50% 0 0;
+  background:transparent;
+  z-index:4
+}
+.combatant {
+  position:absolute;
+  left:13%;
+  bottom:8px;
+  width:92px;
+  height:94px;
+  border-radius:23px;
+  background:#283178;
+  border:5px solid #4553a6;
+  display:grid;
+  place-items:center;
+  transition:transform .2s
+}
+.combatant.empty {
+  border-style:dashed;
+  background:#34357b
+}
+.combatant.empty:after {
+  content:"+";
+  font-size:35px;
+  color:#8b93e7
+}
+.combatant .lvl {
+  position:absolute;
+  top:1px;
+  font-size:13px
+}
+.combatant .blob {
+  width:72%;
+  font-size:32px
+}
+.combatant .swordtag {
+  position:absolute;
+  top:-35px;
+  left:0;
+  font-size:17px;
+  text-shadow:1px 2px #151544;
+  white-space:nowrap
+}
+.health {
+  position:absolute;
+  top:-32px;
+  right:-9px;
+  color:#fff;
+  font-size:20px;
+  text-shadow:1px 2px #16164d;
+  white-space:nowrap
+}
+.stage>.health {
+  top:24px;
+  right:20%;
+  font-size:17px
+}
+.healthbar {
+  position:absolute;
+  top:-7px;
+  left:0;
+  right:0;
+  height:6px;
+  background:#181746;
+  border-radius:5px;
+  overflow:hidden
+}
+.stage>.healthbar {
+  top:51px;
+  left:53%;
+  right:7%;
+  height:7px
+}
+.healthbar i {
+  display:block;
+  height:100%;
+  width:100%;
+  background:#67f4b2;
+  transition:width .2s
+}
+.boss {
+  position:absolute;
+  left:51%;
+  bottom:8px;
+  width:82px;
+  height:94px;
+  display:grid;
+  place-items:center;
+  transition:transform .15s,filter .15s
+}
+.bossBody {
+  position:relative;
+  width:68px;
+  height:70px;
+  margin-top:15px;
+  border:5px solid #10133f;
+  border-radius:38% 38% 28% 28%;
+  background:linear-gradient(145deg,#18e1b2,#08a890);
+  box-shadow:3px 4px #15164d
+}
+.bossBody:before {
+  content:"";
+  position:absolute;
+  left:15px;
+  top:16px;
+  width:27px;
+  height:24px;
+  border:5px solid #10133f;
+  border-radius:45%;
+  background:#e3faff
+}
+.bossBody:after {
+  content:"";
+  position:absolute;
+  left:23px;
+  top:25px;
+  width:13px;
+  height:8px;
+  border-radius:50%;
+  background:#10133f;
+  box-shadow:0 18px 0 -2px #10133f
+}
+.bossHorn {
+  position:absolute;
+  top:4px;
+  left:21px;
+  width:34px;
+  height:23px;
+  border-top:8px solid #10133f;
+  border-radius:50%
+}
+.bossWeapon {
+  position:absolute;
+  right:-4px;
+  top:1px;
+  width:13px;
+  height:67px;
+  transform:rotate(13deg);
+  border:4px solid #10133f;
+  border-radius:7px;
+  background:#b8c6d9
+}
+.bossWeapon:before {
+  content:"";
+  position:absolute;
+  top:-17px;
+  left:-7px;
+  width:20px;
+  height:19px;
+  background:#b8c6d9;
+  border:4px solid #10133f;
+  clip-path:polygon(50% 0,100% 100%,0 100%)
+}
+.stage.attacking .boss {
+  transform:translateX(-16px) rotate(-8deg);
+  filter:drop-shadow(4px 4px 5px #ff5b6d)
+}
+.stage.attacking .combatant {
+  transform:translateX(17px)
+}
+.stage.defending .boss {
+  transform:translateY(-12px) rotate(8deg)
+}
+
+/* Make each weapon swing visibly connect with the boss. */
+.stage.attacking .combatant .blob>.weapon {
+  animation:weaponStrike .42s cubic-bezier(.2,.8,.25,1) both;
+  transform-origin:25% 75%;
+  z-index:3
+}
+.stage.attacking .combatant .blob {
+  animation:palLunge .42s ease-out both
+}
+.stage .hitFlash {
+  position:absolute;left:53%;bottom:70px;width:42px;height:42px;
+  z-index:5;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 10%,#ffe66b 18% 32%,#ff8a37 45%,transparent 72%);
+  animation:hitPop .36s ease-out forwards
+}
+@keyframes weaponStrike {
+  0%{transform:rotate(0) translate(0,0) scale(1)}
+  38%{transform:rotate(-75deg) translate(2px,-5px) scale(1.18)}
+  68%{transform:rotate(42deg) translate(8px,-2px) scale(1.12)}
+  100%{transform:rotate(0) translate(0,0) scale(1)}
+}
+@keyframes palLunge {
+  0%,100%{transform:translateX(0) rotate(-2deg)}
+  45%{transform:translateX(31px) rotate(7deg)}
+  68%{transform:translateX(25px) rotate(-5deg)}
+}
+@keyframes hitPop {
+  0%{opacity:0;transform:scale(.25) rotate(0)}
+  35%{opacity:1;transform:scale(1.25) rotate(35deg)}
+  100%{opacity:0;transform:scale(1.8) rotate(80deg)}
+}
+.stage.defeated .boss {
+  opacity:.18;
+  transform:translateY(22px) scale(.8)
+}
+.stage.down .combatant {
+  transform:translateY(15px);
+  opacity:.5
+}
+.chest {
+  pointer-events:none
+}
+.stageStatus {
+  left:7px;
+  max-width:44%
+}
+.coinBurst {
+  position:absolute;
+  right:18%;
+  top:16%;
+  color:#ffe321;
+  font-size:20px;
+  text-shadow:0 0 8px #ffec52;
+  animation:coinFly .8s ease-out forwards;
+  pointer-events:none
+}
+.mergePop {
+  animation:mergePop .35s ease-out
+}
+@keyframes coinFly {
+  to {
+    transform:translate(35px,-28px) scale(.5);
+    opacity:0
+  }
+}
+@keyframes mergePop {
+  50% {
+    transform:scale(1.16)
+  }
+}
+.summon-row{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin:0 auto}
+.summon-row .summon{margin:0}
+.trash-drop{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border-radius:22px;background:#29296a;border:4px solid #6568c0;box-shadow:0 7px 0 #15164d;color:#ffb5c8;transition:transform .14s,background .14s,border-color .14s,box-shadow .14s}
+.trash-drop svg{width:43px;height:43px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.trash-drop.drag-over{background:#873c64;border-color:#ff9ab6;color:#fff;transform:scale(1.12);box-shadow:0 7px 0 #4d1938,0 0 20px #ff789788}
+#board .cell{touch-action:none;user-select:none;-webkit-user-select:none}
+.cell.drag-source{opacity:.42;transform:scale(.94)}
+.cell.drag-over{border-color:#65f7ff;background:#236f9d;box-shadow:inset 0 0 0 4px #65f7ff}
+@media(max-width:650px){.summon-row{gap:9px}.trash-drop{width:64px;height:64px;flex-basis:64px;border-radius:18px}.trash-drop svg{width:37px;height:37px}.summon-row .summon{width:min(230px,calc(100% - 73px));height:75px}}
+
+@media(max-width:850px) {
+
+  .app {
+    grid-template-columns:86px minmax(315px,1fr) minmax(300px,.88fr)
+  }
+  .rail {
+    padding-inline:4px
+  }
+  .upgrade {
+    width:75px
+  }
+  .center {
+    padding-inline:10px
+  }
+  .right-head {
+    padding-inline:12px
+  }
+  .boss {
+    font-size:61px
+  }
+  .chest {
+    transform:scale(.83);
+    transform-origin:right bottom;
+    right:2%
+  }
+  .combatant {
+    width:78px;
+    height:78px
+  }
+  .stage {
+    min-height:142px
+  }
+}
+@media(max-width:650px) {
+  .app {
+    grid-template-columns:66px minmax(245px,1fr);
+    grid-template-rows:auto auto
+  }
+  .rail {
+    grid-row:1 / span 2;
+    gap:6px
+  }
+  .meter {
+    font-size:14px
+  }
+  .upgrade {
+    width:58px;
+    height:66px
+  }
+  .upgrade .uemoji {
+    width:42px;
+    height:40px;
+    font-size:22px
+  }
+  .upgrade .tool {
+    font-size:19px;
+    right:1px
+  }
+  .upgrade .lvl {
+    font-size:9px;
+    gap:1px
+  }
+  .upgrade .lvl small {
+    font-size:7px
+  }
+  .center {
+    min-height:600px;
+    padding:12px 8px
+  }
+  .money {
+    height:60px
+  }
+  .coins {
+    font-size:48px
+  }
+  .money>.coin {
+    width:39px;
+    height:39px
+  }
+  .board {
+    gap:4px;
+    margin-top:5px
+  }
+  .cell {
+    border-width:4px;
+    border-radius:19px
+  }
+  .cell .level {
+    font-size:11px;
+    top:3px
+  }
+  .weapon {
+    font-size:22px;
+    right:-8px
+  }
+  .summon {
+    height:75px;
+    width:84%;
+    font-size:29px;
+    border-width:6px;
+    border-radius:23px
+  }
+  .summon .sample {
+    width:48px;
+    height:48px;
+    font-size:24px
+  }
+  .summon .coin {
+    width:34px;
+    height:34px
+  }
+  .right {
+    grid-column:2;
+    padding-top:4px
+  }
+  .right-head {
+    height:54px
+  }
+  .brand {
+    font-size:18px
+  }
+  .stage {
+    height:165px;
+    min-height:0;
+    margin-bottom:7px
+  }
+  .fightBtn {
+    left:8%;
+    width:42%
+  }
+  .combatant {
+    width:72px;
+    height:72px
+  }
+  .boss {
+    font-size:58px;
+    left:47%
+  }
+  .chest {
+    width:66px;
+    height:50px
+  }
+  .health {
+    font-size:18px
+  }
+  .web {
+    font-size:27px
+  }
+  .swordtag {
+    font-size:16px;
+    top:-33px
+  }
+  .stageStatus {
+    font-size:9px
+  }
+}
+@media(max-width:370px) {
+  .app {
+    grid-template-columns:55px minmax(220px,1fr)
+  }
+  .upgrade {
+    width:50px
+  }
+  .upgrade .tool {
+    font-size:16px
+  }
+  .right-head {
+    padding-inline:8px
+  }
+  .actions {
+    gap:4px
+  }
+  .iconbtn {
+    padding:6px 8px
+  }
+}
+  </style>
+  <style>
+   .setting select {
+  background:#191a52;
+  color:white;
+  border:1px solid #7378c9;
+  border-radius:9px;
+  padding:7px 10px;
+  font:inherit
+}
+.stage.shake {
+  animation:laneShake .2s linear 2
+}
+@keyframes laneShake {
+  25% {
+    transform:translateX(-3px)
+  }
+  75% {
+    transform:translateX(3px)
+  }
+}
+.app {
+  height:100vh;
+  min-height:560px
+}
+.rail {
+  min-height:0
+}
+body[data-theme="ocean"] {
+  background:#17526b
+}
+body[data-theme="ocean"] .app {
+  background:#1f627c
+}
+body[data-theme="ocean"] .rail {
+  background:#26728a;
+  border-color:#164c66
+}
+body[data-theme="ocean"] .center {
+  background:#1c536e
+}
+body[data-theme="ocean"] .right {
+  background:#25657d
+}
+body[data-theme="ocean"] .cell {
+  background:#245a78;
+  border-color:#3b8cab
+}
+body[data-theme="ocean"] .stage {
+  border-color:#153e59
+}
+body[data-theme="ocean"] .center:after {
+  border-left-color:#205e79
+}
+body[data-theme="berry"] {
+  background:#6b326f
+}
+body[data-theme="berry"] .app {
+  background:#6b326f
+}
+body[data-theme="berry"] .rail {
+  background:#773879;
+  border-color:#4e2658
+}
+body[data-theme="berry"] .center {
+  background:#532c69
+}
+body[data-theme="berry"] .right {
+  background:#67316f
+}
+body[data-theme="berry"] .cell {
+  background:#623673;
+  border-color:#97539a
+}
+body[data-theme="berry"] .stage {
+  border-color:#421d55
+}
+body[data-theme="berry"] .center:after {
+  border-left-color:#602e70
+}
+@media(max-width:650px) {
+  .app {
+    height:auto;
+    min-height:100vh
+  }
+  .rail {
+    height:100vh;
+    max-height:100vh;
+    position:sticky;
+    top:0;
+    align-self:start
+  }
+}
+.board {
+  width:min(100%,390px,calc(100vh - 245px))
+}
+.board-tools {
+  position:relative;
+  z-index:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  margin:-10px auto 12px;
+  min-height:36px
+}
+.trashBtn,.trashCancel {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  border-radius:10px;
+  padding:8px 12px;
+  background:#28286b;
+  border:1px solid #5759ac;
+  font-size:13px
+}
+.trashBtn svg {
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+.trashBtn:disabled {
+  opacity:.45;
+  cursor:default
+}
+.trashCancel {
+  background:#484889
+}
+.cell.trashMarked {
+  background:#873c64;
+  border-color:#ff7897;
+  box-shadow:inset 0 0 0 3px #ffd6e2
+}
+.trashCount {
+  font-size:12px;
+  color:#ffb5c8
+}
+.confirmActions {
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  margin-top:18px
+}
+.confirmActions button {
+  border-radius:10px;
+  padding:9px 14px
+}
+.confirmCancel {
+  background:#28286b
+}
+.confirmDo {
+  background:#ff7897
+}
+.stage.laneSelected {
+  box-shadow:inset 0 0 0 3px #ffdf3b
+}
+.returnPal {
+  position:absolute;
+  z-index:6;
+  left:7%;
+  top:8px;
+  background:#29296a;
+  border:1px solid #656bc0;
+  border-radius:8px;
+  padding:5px 8px;
+  font-size:11px
+}
+.returnPal:hover {
+  background:#47478f
+}
+.summon {
+  overflow:hidden;
+  transform-origin:center center
+}
+.summon::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:7px;
+  border:2px solid #e8ffff;
+  border-radius:20px;
+  opacity:0;
+  pointer-events:none
+}
+.summon .sample,.summon .price {
+  position:relative;
+  z-index:1
+}
+.summon.tapFx {
+  animation:summonTap .58s cubic-bezier(.2,.8,.25,1)
+}
+.summon.tapFx::after {
+  animation:summonRing .58s ease-out
+}
+.summon.tapFx .sample {
+  animation:summonPalPop .58s cubic-bezier(.2,.8,.25,1)
+}
+.summon.tapFx .price .coin {
+  animation:summonCoinSpin .58s cubic-bezier(.2,.8,.25,1)
+}
+@keyframes summonTap {
+  0% {
+    transform:scale(1) rotate(0);
+    filter:brightness(1);
+    box-shadow:0 9px 0 #15164d,0 12px #161752
+  }
+  18% {
+    transform:scale(.94) rotate(-1.3deg);
+    filter:brightness(1.18);
+    box-shadow:0 4px 0 #15164d,0 7px 15px #59f3e488
+  }
+  57% {
+    transform:scale(1.045) rotate(.7deg);
+    filter:brightness(1.1);
+    box-shadow:0 12px 0 #15164d,0 14px 24px #59f3e477
+  }
+  100% {
+    transform:scale(1) rotate(0);
+    filter:brightness(1);
+    box-shadow:0 9px 0 #15164d,0 12px #161752
+  }
+}
+@keyframes summonRing {
+  0% {
+    transform:scale(.72);
+    opacity:.95
+  }
+  70% {
+    transform:scale(1.06);
+    opacity:.5
+  }
+  100% {
+    transform:scale(1.16);
+    opacity:0
+  }
+}
+@keyframes summonPalPop {
+  0%,100% {
+    transform:scale(1) rotate(0)
+  }
+  26% {
+    transform:scale(.86) rotate(-7deg)
+  }
+  58% {
+    transform:scale(1.15) rotate(5deg)
+  }
+}
+@keyframes summonCoinSpin {
+  0%,100% {
+    transform:rotateY(0) scale(1)
+  }
+  45% {
+    transform:rotateY(180deg) scale(1.18)
+  }
+  75% {
+    transform:rotateY(320deg) scale(.96)
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .summon.tapFx,.summon.tapFx::after,.summon.tapFx .sample,.summon.tapFx .price .coin {
+    animation-duration:.01ms
+  }
+}
+.rail {
+  padding-bottom:100px
+}
+@media(max-width:920px) {
+  .app {
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    height:auto;
+    min-height:100vh;
+    min-height:100svh;
+    overflow:visible
+  }
+  .rail {
+    height:88px;
+    min-height:88px;
+    max-height:88px;
+    width:100%;
+    position:sticky;
+    top:0;
+    align-self:stretch;
+    z-index:10;
+    flex:0 0 88px;
+    flex-direction:row;
+    justify-content:flex-start;
+    align-items:center;
+    gap:8px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:6px 8px 10px;
+    border-right:0;
+    border-bottom:3px solid #272869
+  }
+  .meter {
+    position:sticky;
+    left:0;
+    z-index:4;
+    flex:0 0 auto;
+    margin:0;
+    padding:6px;
+    background:#383986;
+    font-size:14px
+  }
+  .roster {
+    width:max-content;
+    flex:0 0 auto;
+    flex-direction:row;
+    align-items:center;
+    gap:5px
+  }
+  .upgrade {
+    flex:0 0 58px;
+    width:58px;
+    height:62px;
+    border-radius:12px
+  }
+  .upgrade .uemoji {
+    width:42px;
+    height:40px;
+    border-width:3px;
+    font-size:20px
+  }
+  .upgrade .uemoji:before,.upgrade .uemoji:after {
+    width:4px;
+    height:5px
+  }
+  .upgrade .face {
+    font-size:10px
+  }
+  .upgrade .weapon {
+    width:20px;
+    height:20px;
+    right:-2px;
+    bottom:2px
+  }
+  .upgrade .lvl {
+    bottom:0;
+    font-size:10px
+  }
+  .center {
+    width:100%;
+    min-width:0;
+    overflow:visible;
+    padding:12px 14px 22px
+  }
+  .center:after {
+    display:none
+  }
+  .money {
+    height:62px
+  }
+  .board {
+    width:min(100%,calc(100vw - 28px),calc(100vh - 245px));
+    margin:4px auto 22px;
+    gap:5px
+  }
+  .cell {
+    border-width:5px;
+    border-radius:22px
+  }
+  .summon {
+    height:82px
+  }
+  .board-tools {
+    margin:-8px auto 12px
+  }
+  .right {
+    width:100%;
+    min-width:0;
+    padding:8px 0 16px
+  }
+  .right-head {
+    height:auto;
+    min-height:60px;
+    padding:7px 12px;
+    gap:8px;
+    flex-wrap:wrap
+  }
+  .brand {
+    font-size:20px
+  }
+  .actions {
+    gap:5px
+  }
+  .iconbtn {
+    font-size:14px;
+    padding:7px 8px;
+    border-radius:10px
+  }
+  .stage {
+    height:clamp(190px,30vh,230px);
+    min-height:190px;
+    max-height:none;
+    margin-bottom:8px
+  }
+  .combatant {
+    width:78px;
+    height:78px;
+    border-radius:20px
+  }
+  .combatant .blob {
+    width:70%;
+    font-size:26px
+  }
+  .swordtag {
+    top:-36px;
+    font-size:17px
+  }
+  .boss {
+    font-size:62px;
+    left:48%
+  }
+  .chest {
+    width:68px;
+    height:50px;
+    right:4%;
+    border-width:5px;
+    border-radius:13px 13px 7px 7px
+  }
+  .chest:before {
+    left:19px;
+    right:19px;
+    top:-5px;
+    height:43px;
+    border-left-width:5px;
+    border-right-width:5px
+  }
+  .chest:after {
+    left:27px;
+    top:12px;
+    width:9px;
+    height:9px
+  }
+  .stageStatus {
+    font-size:10px;
+    max-width:37%
+  }
+  .health {
+    font-size:18px
+  }
+  .stage>.healthbar {
+    left:53%;
+    right:6%;
+  }
+  .returnPal {
+    left:5%;
+    top:7px;
+    padding:5px 7px;
+    font-size:10px
+  }
+  .footer {
+    padding:12px 6px
+  }
+  .modal {
+    width:min(420px,100%)
+  }
+}
+@media(max-width:420px) {
+  .right-head {
+    justify-content:center
+  }
+  .brand {
+    width:100%;
+    text-align:center
+  }
+  .actions {
+    width:100%;
+    justify-content:center
+  }
+  .stage {
+    height:205px;
+    min-height:205px
+  }
+  .combatant {
+    width:70px;
+    height:70px
+  }
+  .combatant .blob {
+    font-size:23px
+  }
+  .health {
+    font-size:16px
+  }
+  .swordtag {
+    font-size:15px
+  }
+  .stageStatus {
+    max-width:34%
+  }
+  .trashBtn,.trashCancel {
+    padding:7px 9px;
+    font-size:12px
+  }
+}
+/* Merge animation: the pal spins in place and stays inside its tile. */
+.blob.mergeFx  {
+  animation: palMergeFx 480ms cubic-bezier(.2, .85, .25, 1);
+  filter: drop-shadow(0 0 9px #65f5ff);
+}
+@keyframes palMergeFx  {
+  0%  {
+    transform: rotate(-2deg) scale(1);
+  }
+  22%  {
+    transform: rotate(18deg) scale(.82);
+  }
+  58%  {
+    transform: rotate(370deg) scale(1.13);
+  }
+  78%  {
+    transform: rotate(352deg) scale(.96);
+  }
+  100%  {
+    transform: rotate(358deg) scale(1);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+/* Fireworks for big merges and boss victories. */
+.firework-burst{position:fixed;z-index:10001;left:0;top:0;width:1px;height:1px;pointer-events:none}
+.firework-burst i{position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;background:var(--spark,#ffe66d);box-shadow:0 0 9px currentColor;animation:fireworkParticle 760ms cubic-bezier(.12,.7,.25,1) forwards}
+@keyframes fireworkParticle{0%{transform:translate(0,0) scale(.4);opacity:1}78%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.05);opacity:0}}
+.flying-coin{position:fixed;z-index:10002;width:22px;height:22px;border:3px solid #fff500;border-radius:50%;background:linear-gradient(145deg,#ffe635,#ffb914);box-shadow:0 2px 0 #9e7e00,inset 0 0 0 2px #ffdd18;pointer-events:none}
+.coin-target-pop{animation:coinTargetPop .35s ease-out}
+@keyframes coinTargetPop{50%{transform:scale(1.18)}}
+/* A lifted pal follows the pointer/finger while dragging. */
+.cell { touch-action: none; }
+.cell.drag-source .blob,
+.cell.drag-source .level { opacity: .18; }
+.cell.drag-over { background:#2387ad !important; border-color:#65f5ff !important; box-shadow:inset 0 0 0 3px #b7ffff; }
+.stage.drag-over{outline:4px solid #65f5ff;outline-offset:4px;filter:drop-shadow(0 0 12px #65f5ff88)}
+.drag-ghost {
+  position:fixed;
+  z-index:9999;
+  left:0;
+  top:0;
+  width:76px;
+  height:76px;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+  transform:translate(-50%,-50%) scale(1.08) rotate(-5deg);
+  filter:drop-shadow(0 9px 10px #10113f99);
+  will-change:left,top;
+}
+.drag-ghost .blob { width:70px !important; max-width:none; }
+.drag-ghost .level { position:absolute; top:-7px; z-index:2; font-size:13px; text-shadow:1px 2px #172150; }
+#trashDrop { touch-action:none; }
+#trashDrop.drag-over { transform:scale(1.12); background:#a93665; border-color:#ffb3cc; filter:drop-shadow(0 0 12px #ff8eaf); }
+@media (prefers-reduced-motion: reduce)  {
+  .blob.mergeFx  {
+    animation-duration: .01ms;
+  }
+}
+  </style>
+ </head>
+ <body>
+  <main class="app">
+   <aside aria-label="Unlocked pals" class="rail">
+    <div class="meter">
+     <span id="ownedCount">
+      2
+     </span>
+     /100
+    </div>
+    <div class="roster" id="roster">
+    </div>
+   </aside>
+   <section aria-label="Merge board" class="center">
+    <div class="money">
+     <span class="coins" id="coinCount">
+      1,000
+     </span>
+     <span aria-label="coins" class="coin">
+     </span>
+    </div>
+    <div aria-label="Three by three merge board" class="board" id="board">
+    </div>
+    <div class="summon-row">
+    <button class="summon" id="summon">
+     <span class="sample">
+      <span class="face">
+       &bull;ᴗ&bull;
+      </span>
+     </span>
+     <span class="price">
+      <span id="summonCost">
+       60
+      </span>
+      <span aria-label="coins" class="coin">
+      </span>
+     </span>
+    </button>
+    <button class="trash-drop" id="trashDrop" aria-label="Trash pal. Hold a pal and drag it here to discard it" title="Hold and drag a pal here to discard">
+     <svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M10 13h28M18 13V8h12v5M14 16l2 25h16l2-25M20 21v14M28 21v14" />
+      <path d="M7 13h34" />
+     </svg>
+    </button>
+    </div>
+   </section>
+   <section aria-label="Battle stages" class="right">
+    <header class="right-head">
+     <div class="brand">
+      Plimble &amp; Pals
+     </div>
+     <div class="actions">
+      <button aria-label="Start tutorial" class="iconbtn" id="tutorialBtn">
+       Guide
+      </button>
+      <button aria-label="Information" class="iconbtn" id="infoBtn">
+       Info
+      </button>
+      <button aria-label="Settings" class="iconbtn" id="settingsBtn">
+       Settings
+      </button>
+     </div>
+    </header>
+    <div id="stages">
+    </div>
+    <footer class="footer">
+     No account needed &middot;
+     <a href="https://astrobot63.github.io" rel="noopener noreferrer" target="_blank">
+      astrobot63.github.io &nearrow;
+     </a>
+    </footer>
+   </section>
+  </main>
+  <div class="win-toast" id="toast" role="status">
+  </div>
+  <div class="modal-bg" id="settingsModal">
+   <section class="modal">
+    <div class="mhead">
+     <h2>
+      Settings
+     </h2>
+     <button aria-label="Close" class="close" data-close="settingsModal">
+      &times;
+     </button>
+    </div>
+    <div class="setting">
+     <div>
+      Background music
+      <small>
+       Original, gentle game loop
+      </small>
+     </div>
+     <button aria-label="Toggle background music" class="toggle" id="musicToggle">
+     </button>
+    </div>
+    <div class="setting">
+     <div>
+      Music volume
+      <small>
+       Adjust the background loop
+      </small>
+     </div>
+     <input id="musicVolume" max="100" min="0" type="range" value="28"/>
+    </div>
+    <div class="setting">
+     <div>
+      Sound effects
+      <small>
+       Merge, attack, win and coin sounds
+      </small>
+     </div>
+     <button aria-label="Toggle sound effects" class="toggle on" id="sfxToggle">
+     </button>
+    </div>
+    <div class="setting">
+     <div>
+      Effects volume
+      <small>
+       Adjust game sound effects
+      </small>
+     </div>
+     <input id="sfxVolume" max="100" min="0" type="range" value="55"/>
+    </div>
+    <div class="setting">
+     <div>
+      Motion
+      <small>
+       Show battle animations
+      </small>
+     </div>
+     <button aria-label="Toggle motion" class="toggle on" id="motionToggle">
+     </button>
+    </div>
+    <div class="setting">
+     <div>
+      Screen shake
+      <small>
+       Brief shake when a hit lands
+      </small>
+     </div>
+     <button aria-label="Toggle screen shake" class="toggle on" id="shakeToggle">
+     </button>
+    </div>
+    <div class="setting">
+     <div>
+      Board glow
+      <small>
+       Set the selected tile highlight
+      </small>
+     </div>
+     <input id="glow" max="100" min="0" type="range" value="50"/>
+    </div>
+    <div class="setting">
+     <div>
+      Color theme
+      <small>
+       Change the game colors
+      </small>
+     </div>
+     <select id="theme">
+      <option value="classic">
+       Plum
+      </option>
+      <option value="ocean">
+       Ocean
+      </option>
+      <option value="berry">
+       Berry
+      </option>
+     </select>
+    </div>
+    <div class="setting">
+     <div>
+      Start over
+      <small>
+       Reset pals, coins and boss progress
+      </small>
+     </div>
+     <button class="reset" id="reset">
+      Reset
+     </button>
+    </div>
+   </section>
+  </div>
+  <div class="modal-bg" id="confirmModal">
+   <section aria-describedby="confirmText" aria-labelledby="confirmTitle" aria-modal="true" class="modal" role="dialog">
+    <div class="mhead">
+     <h2 id="confirmTitle">
+      Are you sure?
+     </h2>
+     <button aria-label="Cancel" class="close" id="confirmClose">
+      &times;
+     </button>
+    </div>
+    <p id="confirmText">
+    </p>
+    <div class="confirmActions">
+     <button class="confirmCancel" id="confirmCancel">
+      Cancel
+     </button>
+     <button class="confirmDo" id="confirmDo">
+      Confirm
+     </button>
+    </div>
+   </section>
+  </div>
+  <div class="modal-bg" id="infoModal">
+   <section class="modal">
+    <div class="mhead">
+     <h2>
+      How to play
+     </h2>
+     <button aria-label="Close" class="close" data-close="infoModal">
+      &times;
+     </button>
+    </div>
+    <p>
+     Merge two matching pals on the board to create a stronger pal. There are 100 pal levels, each with a stronger weapon and stronger attacks. Attack values appear while a pal is fighting.
+    </p>
+    <p>
+     Summons cost 10 coins per summon level. Through highest Level 6, you summon Level 1 for 10 coins. At Level 7, summons become Level 2 for 20 coins; at Level 8, Level 3 for 30 coins; each level after that adds 10 coins.
+    </p>
+    <p>
+     Tap a battle lane to send a board pal to that boss. Different lanes can fight independently. While a pal fights, select a same-level pal and tap its lane to merge and raise its attack, or select a different-level pal and tap its lane to switch fighters. Press Return pal to pause a fight and return the fighter; the boss keeps its current HP. Tap one occupied lane, then another, to swap fighters while boss HP stays with its lane. After a boss is defeated, the pal returns automatically. Stronger bosses reward more coins. Progress saves in this browser; no account is needed.
+    </p>
+   </section>
+  </div>
+  <div class="tutorialShade" id="tutorialShade">
+  </div>
+  <section aria-live="polite" class="tutorialCard" hidden="" id="tutorialCard">
+   <h2 id="tutorialTitle"></h2>
+   <p id="tutorialText"></p>
+  </section>
+  <div aria-hidden="true" class="tutorialFinger" id="tutorialFinger" hidden>👆</div>
+  <div class="tutorialAuto" hidden="" id="tutorialAuto">
+   Guide paused
+   <button id="resumeGuide">
+    Resume
+   </button>
+  </div>
+  <script>
+   (()=> {
+  const starterPals=[ {
+    color:'#55e9ee',weapon:'Twig club',name:'Twig'
+  }, {
+    color:'#72e65a',weapon:'Dagger',name:'Dagger'
+  }, {
+    color:'#fa70dd',weapon:'Hammer',name:'Hammer'
+  }, {
+    color:'#ffd343',weapon:'Bow',name:'Bow'
+  }, {
+    color:'#f15251',weapon:'Blaster',name:'Blaster'
+  }, {
+    color:'#a986ec',weapon:'Flame staff',name:'Flame'
+  }, {
+    color:'#ff963c',weapon:'Axe',name:'Axe'
+  }, {
+    color:'#a5aabb',weapon:'Spark rod',name:'Spark'
+  }, {
+    color:'#5bd8f0',weapon:'Shield',name:'Shield'
+  }, {
+    color:'#3477fa',weapon:'Trident',name:'Trident'
+  }, {
+    color:'#d1e82f',weapon:'Blade',name:'Blade'
+  }, {
+    color:'#ed9bba',weapon:'Burst pack',name:'Burst'
+  }, {
+    color:'#81efb0',weapon:'Longbow',name:'Longbow'
+  }];
+  const pals=Array.from( {
+    length:100
+  },(_,i)=> {
+    if(i<starterPals.length)return starterPals[i];let hue=(i*137.508)%360,base=starterPals[i%starterPals.length],tier=Math.floor(i/starterPals.length)+1;return  {
+      color:`hsl(${hue} 82% 62%)`,weapon:`${base.weapon} Mk ${tier}`,name:`Pal ${i+1}`
+    }
+  });
+  const baseBoard=[1,1,0,0,0,0,0,0,0],baseCoins=1000;let board=baseBoard.slice(),lanePals=[0,0,0],laneSlots=[null,null,null],laneBusy=[false,false,false],laneLoops=[null,null,null],laneHp=[null,null,null],coins=baseCoins,wins=0,waves=[0,0,0],selected=-1,selectedLane=-1,trashMode=false,trashSelection=new Set(),pendingAction=null,motion=true,shakeEnabled=true,musicEnabled=false,sfxEnabled=true,musicVolume=.28,sfxVolume=.55,themeName='classic',audioCtx=null,musicTimer=null,musicNote=0,lastAttackSound=0,rosterPick=1,guideStep=-1,guidePhase='',guidePair=null,tutorialDropInProgress=false,guideFingerAnimation=null;const $=(s,root=document)=>root.querySelector(s);const $all=s=>[...document.querySelectorAll(s)];
+  let boardDrag=null,suppressBoardClick=false;
+  function save() {
+    try {
+      localStorage.setItem('plimbleSaveV2',JSON.stringify( {
+        board,lanePals,laneSlots,laneHp,coins,wins,waves
+      }))
+    } catch {
+    }
+  }
+  function load() {
+    try {
+      let d=JSON.parse(localStorage.getItem('plimbleSaveV2'));if(!d) {
+        let old=JSON.parse(localStorage.getItem('plimbleSave'));if(old&&Array.isArray(old.board)) {
+          board=baseBoard.slice();coins=baseCoins;wins=0;waves=[0,0,0];lanePals=[0,0,0];laneSlots=[null,null,null];return
+        }
+      }
+      if(d&&Array.isArray(d.board)&&d.board.length===9) {
+        board=d.board.map(v=>Math.max(0,Math.min(pals.length,Number(v)||0)));coins=Math.max(0,Number(d.coins)||0);wins=Math.max(0,Number(d.wins)||0);waves=Array.isArray(d.waves)?[0,1,2].map(i=>Math.max(0,Number(d.waves[i])||0)):[0,0,0];lanePals=Array.isArray(d.lanePals)?[0,1,2].map(i=>Math.max(0,Math.min(pals.length,Number(d.lanePals[i])||0))):[0,0,0];laneSlots=Array.isArray(d.laneSlots)?[0,1,2].map(i=>Number.isInteger(d.laneSlots[i])?d.laneSlots[i]:null):[null,null,null];laneHp=Array.isArray(d.laneHp)?[0,1,2].map(i=>d.laneHp[i]==null?null:Math.max(0,Number(d.laneHp[i])||0)):[null,null,null];if(!Array.isArray(d.laneSlots)) {
+          for(let i=0;i<3;i++) {
+            if(lanePals[i]) {
+              let slot=board.indexOf(0);if(slot>=0) {
+                board[slot]=lanePals[i];lanePals[i]=0
+              }
+            }
+          }
+        }
+      }
+    } catch {
+    }
+  }
+  function compact(n,threshold=1000) {
+    n=Math.floor(Math.max(0,n));if(n<threshold)return n.toLocaleString('en-US');let suffix=['k','m','b','t','qa','qi','sx','sp','oc','no','dc','ud','dd','td','qad','qid','sxd','spd','ocd','nod','vg'],i=0,value=n;while(value>=1000&&i<suffix.length) {
+      value/=1000;i++
+    }
+    let rounded=Number(value.toPrecision(3));if(rounded>=1000&&i<suffix.length) {
+      rounded=Number((value/1000).toPrecision(3));i++
+    }
+    return `${rounded}${suffix[Math.min(i-1,suffix.length-1)]}`
+  }
+  function fmt(n) {
+    return compact(n,1000)
+  }
+  function fmtBoss(n) {
+    return compact(n,100000)
+  }
+  function attackPower(level) {
+    return Math.max(1,Math.round(100*Math.pow(1.65,level-5)))
+  }
+  function fmtAttack(level) {
+    return compact(attackPower(level),1000)
+  }
+  function saveSettings() {
+    try {
+      localStorage.setItem('plimbleSettings',JSON.stringify( {
+        musicEnabled,sfxEnabled,motion,shakeEnabled,musicVolume,sfxVolume,themeName,glow:$('#glow')?.value||50
+      }))
+    } catch {
+    }
+  }
+  function loadSettings() {
+    try {
+      let s=JSON.parse(localStorage.getItem('plimbleSettings'));if(s) {
+        musicEnabled=!!s.musicEnabled;sfxEnabled=s.sfxEnabled!==false;motion=s.motion!==false;shakeEnabled=s.shakeEnabled!==false;musicVolume=Math.max(0,Math.min(1,Number(s.musicVolume)||0));sfxVolume=Math.max(0,Math.min(1,Number(s.sfxVolume)||0));themeName=['classic','ocean','berry'].includes(s.themeName)?s.themeName:'classic';if($('#glow'))$('#glow').value=s.glow??50
+      }
+    } catch {
+    }
+  }
+  function audio() {
+    let C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx
+  }
+  function tone(freq,duration,type,volume,delay=0) {
+    let ctx=audio();if(!ctx)return;let start=ctx.currentTime+delay,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,start);gain.gain.setValueAtTime(.0001,start);gain.gain.linearRampToValueAtTime(Math.max(.0001,volume),start+.012);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+duration+.03)
+  }
+  function sound(kind) {
+    if(!sfxEnabled)return;if(kind==='attack') {
+      let now=performance.now();if(now-lastAttackSound<620)return;lastAttackSound=now;tone(155,.11,'triangle',sfxVolume*.07);return
+    }
+    if(kind==='merge') {
+      tone(390,.12,'triangle',sfxVolume*.16);tone(590,.16,'triangle',sfxVolume*.14,.08)
+    } else if(kind==='coin') {
+      tone(920,.09,'sine',sfxVolume*.16);tone(1320,.12,'sine',sfxVolume*.12,.075)
+    } else if(kind==='firework') {
+      tone(660,.12,'triangle',sfxVolume*.13);tone(880,.16,'sine',sfxVolume*.15,.08);tone(1175,.2,'sine',sfxVolume*.14,.18);tone(1568,.25,'sine',sfxVolume*.12,.29)
+    } else if(kind==='win') {
+      tone(523,.16,'triangle',sfxVolume*.12);tone(659,.17,'triangle',sfxVolume*.13,.13);tone(784,.22,'triangle',sfxVolume*.14,.27)
+    }
+  }
+  function startMusic() {
+    if(musicTimer||!musicEnabled)return;
+    const scale=[261.63,293.66,349.23,392,440,523.25,587.33,698.46],roots=[0,3,5,2,4,1,6,3,5,2,0,4,6,1,3,0],phrase=[5,6,7,6,4,3,2,4,5,3,1,2,4,6,5,3,2,4,5,7,6,4,3,1,2,5,4,3,6,7,5,4];
+    musicTimer=setInterval(()=> {
+      if(!musicEnabled) {
+        stopMusic();return
+      }
+      let step=musicNote%128,bar=Math.floor(step/8),beat=step%8,root=roots[bar%roots.length];if(beat===0) {
+        tone(scale[root]/2,1.7,'triangle',musicVolume*.075);tone(scale[root],2.1,'sine',musicVolume*.022);tone(scale[(root+2)%8],1.9,'sine',musicVolume*.018,.025);tone(scale[(root+4)%8],1.8,'sine',musicVolume*.016,.05);tone(72,.14,'sine',musicVolume*.028)
+      }
+      if(beat===2||beat===5||beat===7) {
+        let note=phrase[(bar*2+(beat===2?0:beat===5?1:2))%phrase.length];tone(scale[note],.29,'triangle',musicVolume*.07)
+      }
+      if(beat===4)tone(1100,.045,'sine',musicVolume*.012);musicNote++
+    },315)
+  }
+  function stopMusic() {
+    if(musicTimer) {
+      clearInterval(musicTimer);musicTimer=null
+    }
+  }
+  function applyTheme() {
+    document.body.dataset.theme=themeName
+  }
+  function syncSettings() {
+    for(let [id,on] of [['musicToggle',musicEnabled],['sfxToggle',sfxEnabled],['motionToggle',motion],['shakeToggle',shakeEnabled]])$('#'+id).classList.toggle('on',on);$('#musicVolume').value=Math.round(musicVolume*100);$('#sfxVolume').value=Math.round(sfxVolume*100);$('#theme').value=themeName;$('#board').style.filter=`drop-shadow(0 0 ${Number($('#glow').value)/10}px #58eaff)`;applyTheme();if(musicEnabled)startMusic();else stopMusic()
+  }
+  function maxLevel() {
+    return Math.max(0,...board,...lanePals)
+  }
+  function weaponLevel(l) {
+    return pals[Math.max(0,Math.min(l-1,pals.length-1))]
+  }
+  function weaponIcon(level) {
+    let index=Math.min(pals.length,Math.max(1,level))-1,i=index%13,tier=Math.floor(index/13),shapes=[`<path d="M8 27 25 10l5 5-17 17z" fill="#8c5a32"/><path d="m23 12 4-5 6 7-5 5z" fill="#c98c4d"/>`,`<path d="m19 4 9 9-11 13-5-5z" fill="#d7efff"/><path d="m15 22 7 7-4 4-7-7z" fill="#693c9a"/><path d="m13 28-2 5" stroke="#252047" stroke-width="3"/>`,`<path d="M18 18 8 8l6-6 10 10z" fill="#e8a7db"/><path d="m17 17 7-7 7 7-7 7z" fill="#d9ecff"/><path d="m21 22-7 10" stroke="#76522e" stroke-width="4"/>`,`<path d="M8 5q24 9 0 27" fill="none" stroke="#82512b" stroke-width="4"/><path d="M9 8 27 27" stroke="#ffe7a1" stroke-width="2"/><path d="m24 26 8 5-4-9z" fill="#d8efff"/>`,`<path d="M7 19h22v9H7z" fill="#596d84"/><path d="M12 14h13v5H12z" fill="#9db5d1"/><path d="M14 28v5h9v-5" fill="#b35f75"/><circle cx="18" cy="18" r="3" fill="#70e7ff"/>`,`<path d="M18 3C5 17 12 22 7 27c8 5 19 0 15-8 8-7 3-13-4-16z" fill="#ffa451"/><path d="M18 12c-5 7-2 10-5 13 7 1 11-4 8-8z" fill="#fff078"/>`,`<path d="M10 17 4 13l9-2 5-8 5 8 9 2-7 7 1 10-8-5-8 5z" fill="#d4e5ff" stroke="#35456f" stroke-width="2"/>`,`<path d="m11 5 18 18-5 7L6 12z" fill="#a4aebb"/><path d="m17 12 6-6 7 6-6 6z" fill="#f2d8ff"/><path d="m7 7 5 5" stroke="#3d4566" stroke-width="3"/>`,`<path d="M18 4 6 10v11q4 8 12 11 8-3 12-11V10z" fill="#7ddafa" stroke="#26436d" stroke-width="3"/><path d="m12 15 12 9m0-9-12 9" stroke="#fff" stroke-width="3"/>`,`<path d="M18 3 5 16l7 2-2 13 16-18-8-1z" fill="#ffe260" stroke="#273459" stroke-width="3"/>`,`<path d="m18 3 7 8-7 7-7-7z" fill="#d8f3ff"/><path d="m18 18 0 14" stroke="#563b7f" stroke-width="4"/><path d="m5 9 6 2m20-2-6 2" stroke="#9ff7ff" stroke-width="3"/>`,`<path d="m8 12 20 0v17H8z" fill="#ef788d"/><path d="m11 7 15 0 2 5H9z" fill="#ffd67d"/><path d="m16 7 3-4 3 4" fill="none" stroke="#202047" stroke-width="2"/>`,`<path d="M27 4Q8 7 8 27" fill="none" stroke="#9c6939" stroke-width="4"/><path d="M26 5Q31 23 8 27" fill="none" stroke="#fff0ae" stroke-width="2"/><path d="m8 27-5 5m5-5 6 4" stroke="#283451" stroke-width="2"/>`];return `<span class="weapon" role="img" aria-label="${pals[index].weapon}"><svg viewBox="0 0 36 36" aria-hidden="true">${shapes[i]}${tier?`<circle cx="30" cy="6" r="5" fill="#ffe645" stroke="#11113f" stroke-width="1.5"/><text x="30" y="8.5" text-anchor="middle" font-size="6" font-weight="900" fill="#171447">$ {
+      tier+1
+    }
+    </text>`:""}</svg></span>`
+  }
+  function palMarkup(l,cls='blob') {
+    let p=weaponLevel(l);return `<span class="${cls}" style="background:${p.color}"><span class="face">•ᴗ•</span>${weaponIcon(l)}</span>`
+  }
+  function renderRoster() {
+    let el=$('#roster');el.innerHTML='';for(let i=1;i<=pals.length;i++) {
+      let b=document.createElement('button');let unlocked=maxLevel()>=i;b.className='upgrade'+(unlocked?'':' locked')+(rosterPick===i?' active':'');b.title=unlocked?`Level ${i}: ${pals[i-1].name}, ${pals[i-1].weapon}`:`Level ${i} locked`;b.setAttribute('aria-label',b.title);b.innerHTML=`<span class="uemoji" style="background:${pals[i-1].color}"><span class="face">•ᴗ•</span></span>${weaponIcon(i)}<span class="lvl">LVL ${i}</span>`;if(unlocked)b.onclick=()=> {
+        rosterPick=i;renderRoster();toast(`Level ${i} ${pals[i-1].name}`)
+      };el.appendChild(b)
+    }
+    $('#ownedCount').textContent=Math.min(pals.length,maxLevel())
+  }
+  function summonInfo() {
+    let highest=maxLevel();let level=highest>=7?Math.min(pals.length,highest-5):1;return  {
+      level,cost:level*10
+    }
+  }
+  function syncTrashControls() {
+    $('#board').classList.toggle('trashMode',trashMode)
+  }
+  function renderBoard() {
+    let el=$('#board');el.innerHTML='';board.forEach((v,i)=> {
+      let c=document.createElement('button');c.className='cell'+(selected===i?' selected':'')+(!v&&laneSlots.includes(i)?' reserved':'')+(trashSelection.has(i)?' trashMarked':'');c.setAttribute('aria-label',v?`Level ${v} pal${trashSelection.has(i)?', selected to discard':''}, ${weaponLevel(v).weapon}`:laneSlots.includes(i)?'Pal returning to this tile after its fight':'Empty board cell');if(v)c.innerHTML=`<span class="level">LVL ${v}</span>${palMarkup(v)}`;c.onclick=()=>{if(suppressBoardClick){suppressBoardClick=false;return}pick(i)};el.appendChild(c)
+    });$('#coinCount').textContent=fmt(coins);let summon=summonInfo();$('#summonCost').textContent=summon.cost;$('#summon').setAttribute('aria-label',`Summon level ${summon.level} pal for ${summon.cost} coins`);syncTrashControls();renderRoster();renderStages()
+  }
+  // Replay the merge animation without moving the pal out of its tile.
+  function playMergeFx(blob)  {
+    if (!motion || !blob) return;
+    blob.classList.remove('mergeFx');
+    void blob.offsetWidth; // Restart the animation if this pal was animated before.
+    blob.classList.add('mergeFx');
+    blob.addEventListener('animationend', () =>  {
+      blob.classList.remove('mergeFx');
+    },  {
+      once: true
+    });
+  }
+  function fireworksAt(element) {
+    if(!element)return;
+    const r=element.getBoundingClientRect();
+    const burst=document.createElement('span');burst.className='firework-burst';
+    burst.style.left=`${r.left+r.width/2}px`;burst.style.top=`${r.top+r.height/2}px`;
+    const colors=['#ffe66d','#ff7ac8','#78f7ff','#a6ff8a','#c6a0ff'];
+    for(let ring=0;ring<2;ring++)for(let n=0;n<14;n++){
+      const dot=document.createElement('i'),angle=(Math.PI*2*n/14)+(ring*.13),distance=(ring?58:36)+Math.random()*12;
+      dot.style.setProperty('--dx',`${Math.cos(angle)*distance}px`);dot.style.setProperty('--dy',`${Math.sin(angle)*distance}px`);
+      dot.style.setProperty('--spark',colors[(n+ring*2)%colors.length]);dot.style.animationDelay=`${ring*75}ms`;burst.appendChild(dot)
+    }
+    document.body.appendChild(burst);setTimeout(()=>burst.remove(),1000);sound('firework')
+  }
+  function animateBossCoins(stage,reward) {
+    const chest=stage?.querySelector('.chest'),target=$('.money .coin');
+    if(!chest||!target){coins+=reward;$('#coinCount').textContent=fmt(coins);save();return}
+    const a=chest.getBoundingClientRect(),b=target.getBoundingClientRect(),count=Math.max(7,Math.min(18,Math.ceil(reward/35)));
+    let finished=0;
+    for(let n=0;n<count;n++){
+      const coin=document.createElement('span');coin.className='flying-coin';
+      const sx=a.left+a.width/2+(Math.random()-.5)*28,sy=a.top+a.height/2+(Math.random()-.5)*20;
+      const ex=b.left+b.width/2,ey=b.top+b.height/2;
+      coin.style.left=`${sx}px`;coin.style.top=`${sy}px`;document.body.appendChild(coin);
+      const delay=n*42,duration=560+Math.random()*170;
+      coin.animate([{transform:'translate(0,0) scale(.65)',opacity:0},{transform:'translate(0,0) scale(1)',opacity:1,offset:.15},{left:`${ex}px`,top:`${ey}px`,transform:'translate(-50%,-50%) scale(.45)',opacity:0}],{duration,delay,easing:'cubic-bezier(.2,.7,.25,1)',fill:'forwards'}).finished.catch(()=>{}).then(()=>{coin.remove();finished++;if(finished===count){coins+=reward;$('#coinCount').textContent=fmt(coins);target.classList.remove('coin-target-pop');void target.offsetWidth;target.classList.add('coin-target-pop');save()}})
+    }
+  }
+  function laneStats(i) {
+    let rawLevel=[1,2,4][i]+waves[i]*2+Math.floor(wins/4),level=Math.min(pals.length,rawLevel),hp=Math.round(30*Math.pow(1.65,rawLevel-1)),power=12+level*7,reward=Math.round(35*Math.pow(1.55,rawLevel-1));return  {
+      level,hp,power,reward
+    }
+  }
+  function makeStage(i) {
+    let st=laneStats(i),lv=lanePals[i],hp=laneHp[i]==null?st.hp:Math.min(st.hp,laneHp[i]),fill=st.hp?Math.max(0,Math.min(100,hp/st.hp*100)):100,s=document.createElement('div');s.className='stage'+(selectedLane===i?' laneSelected':'');s.dataset.stage=i;let unit=lv?`<div class="combatant"><span class="lvl">LVL ${lv}</span>${palMarkup(lv)}</div>`:`<div class="combatant empty"><span class="swordtag">Tap to send</span></div>`,returnButton=lv?`<button class="returnPal" data-return="${i}" aria-label="Return pal from lane ${i+1} to the board">Return pal</button>`:'';s.innerHTML=`<span class="web"></span><span class="web left"></span><button class="laneAttack" aria-label="${lv?'Select or swap this fighter':'Send a selected pal to stage '+(i+1)}" data-fight="${i}"></button>${returnButton}${unit}<span class="health">${fmtBoss(hp)} HP</span><span class="healthbar"><i style="width:${fill}%"></i></span><span class="boss"><span class="bossHorn"></span><span class="bossBody"></span><span class="bossWeapon"></span></span><div class="chest" aria-hidden="true"></div><span class="stageStatus"><b>REWARD ${fmt(st.reward)}</b><br>${lv?'Pal assigned to this lane':'Send a pal to attack'}</span>`;s.querySelector('[data-fight]').onclick=()=>attack(i);s.querySelector('[data-return]')?.addEventListener('click',e=> {
+      e.stopPropagation();returnFighter(i)
+    });return s
+  }
+  function renderStages() {
+    let el=$('#stages');for(let i=0;i<3;i++) {
+      if(laneBusy[i]&&el.children[i])continue;let stage=makeStage(i),old=el.children[i];if(old)old.replaceWith(stage);else el.appendChild(stage)
+    }
+    while(el.children.length>3)el.lastElementChild.remove()
+  }
+  function updateLaneSelection() {
+    $all('.stage').forEach((stage,i)=>stage.classList.toggle('laneSelected',i===selectedLane))
+  }
+  function refreshFighter(i) {
+    let stage=$all('.stage')[i],level=lanePals[i];if(!stage||!level)return;let ally=$('.combatant',stage);ally.classList.remove('empty');ally.innerHTML=`<span class="lvl">LVL ${level}</span>${palMarkup(level)}${laneBusy[i]?`<span class="swordtag">$ {
+      fmtAttack(level)
+    }
+    ATK</span>`:''}`;if(laneBusy[i])stage.querySelector('.stageStatus').innerHTML='<b>FIGHT!</b><br>Your pal attacks'
+  }
+  function returnFighter(i) {
+    let stage=$all('.stage')[i];if(!lanePals[i]||!laneBusy[i]||stage?.classList.contains('defeated'))return;if(laneLoops[i])clearInterval(laneLoops[i]);laneLoops[i]=null;laneBusy[i]=false;returnLanePal(i);if(selectedLane===i)selectedLane=-1;save();renderBoard();toast('Your pal returned to the board. This boss keeps its current health.')
+  }
+  function selectLane(i) {
+    if(!lanePals[i]) {
+      selectedLane=-1;updateLaneSelection();toast('Send a pal to this lane before rearranging fighters.');return
+    }
+    if(selectedLane===i) {
+      selectedLane=-1;updateLaneSelection();return
+    }
+    if(selectedLane<0) {
+      selectedLane=i;updateLaneSelection();toast('Lane selected. Tap another lane with a pal to swap them.');return
+    }
+    let from=selectedLane;if(!lanePals[from]) {
+      selectedLane=i;updateLaneSelection();return
+    }
+    [lanePals[from],lanePals[i]]=[lanePals[i],lanePals[from]];[laneSlots[from],laneSlots[i]]=[laneSlots[i],laneSlots[from]];selectedLane=-1;refreshFighter(from);refreshFighter(i);updateLaneSelection();save();toast('Pals swapped lanes. Boss health stays with each lane.')
+  }
+  function toast(s) {
+    let t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.id);toast.id=setTimeout(()=>t.classList.remove('show'),1700)
+  }
+  function pick(i) {
+    if(trashMode) {
+      if(!board[i]) {
+        toast('Choose a pal on the board to discard.');return
+      }
+      if(trashSelection.has(i))trashSelection.delete(i);else trashSelection.add(i);renderBoard();return
+    }
+    selectedLane=-1;updateLaneSelection();if(!board[i]) {
+      if(selected>=0&&!laneSlots.includes(i)) {
+        board[i]=board[selected];board[selected]=0;selected=-1;renderBoard();save();return
+      }
+      toast(laneSlots.includes(i)?'Your pal will return to this tile after the fight.':'Empty tile. Use Summon to add a pal.');return
+    }
+    if(selected<0) {
+      selected=i;renderBoard();if(guidePhase==='merge'){clearGuideTargets();guidePair.forEach(index=>$('#board').children[index]?.classList.add('tutorialTarget'));setGuideFinger($('#board').children[guidePair[0]],$('#board').children[guidePair[1]]);}return
+    }
+    if(selected===i) {
+      selected=-1;renderBoard();if(guidePhase==='merge'){clearGuideTargets();guidePair.forEach(index=>$('#board').children[index]?.classList.add('tutorialTarget'));setGuideFinger($('#board').children[guidePair[0]],$('#board').children[guidePair[1]]);}return
+    }
+    if(board[selected]===board[i]) {
+      if(board[i]>=pals.length) {
+        selected=-1;renderBoard();toast(`Level ${pals.length} is the highest pal level.`);return
+      }
+      let from=selected;let next=board[i]+1;board[i]=next;board[from]=0;selected=-1;renderBoard();playMergeFx($('.cell:nth-child('+(i+1)+') .blob'));fireworksAt($('.cell:nth-child('+(i+1)+')'));save();sound('merge');if(guidePhase==='merge'&&guidePair&&((from===guidePair[0]&&i===guidePair[1])||(from===guidePair[1]&&i===guidePair[0])))tutorialMergeDone(i)
+    } else {
+      let from=selected;[board[from],board[i]]=[board[i],board[from]];selected=-1;renderBoard();save()
+    }
+  }
+  function summon() {
+    if(trashMode) {
+      toast('Finish or cancel trash selection first.');return
+    }
+    let slot=board.findIndex((v,i)=>v===0&&!laneSlots.includes(i));if(slot<0) {
+      toast('Board full. Merge pals to make room.');return
+    }
+    let offer=summonInfo();if(coins<offer.cost) {
+      toast(`Level ${offer.level} summon costs ${offer.cost} coins.`);return
+    }
+    coins-=offer.cost;board[slot]=offer.level;save();renderBoard()
+  }
+  function returnLanePal(i) {
+    if(!lanePals[i])return;let slot=laneSlots[i];if(slot==null||board[slot]!==0)slot=board.findIndex((v,j)=>v===0&&!laneSlots.includes(j));if(slot>=0)board[slot]=lanePals[i];lanePals[i]=0;laneSlots[i]=null
+  }
+  function attack(i) {
+    if(guidePhase==='send'&&!tutorialDropInProgress){toast('Hold the pal and drag it to the boss.');return;}
+    if(guidePhase==='merge'){return;}
+    if(trashMode) {
+      toast('Finish or cancel trash selection first.');return
+    }
+    if(laneBusy[i]) {
+      let stage=$all('.stage')[i];if(stage?.classList.contains('defeated')) {
+        toast('Boss defeated. Your pal is returning.');return
+      }
+      if(selected>=0&&board[selected]) {
+        let incoming=board[selected],current=lanePals[i];if(incoming===current&&current<pals.length) {
+          board[selected]=0;lanePals[i]++;selected=-1;refreshFighter(i);playMergeFx($('.combatant .blob',$all('.stage')[i]));fireworksAt($('.combatant',$all('.stage')[i]));save();renderBoard();sound('merge');toast(`Pal merged to Level ${lanePals[i]}. Attack increased!`)
+        } else if(incoming!==current) {
+          board[selected]=current;lanePals[i]=incoming;selected=-1;selectedLane=-1;refreshFighter(i);save();renderBoard();toast(`Level ${current} pal returned to the board. Level ${incoming} took over this fight.`)
+        } else {
+          selected=-1;renderBoard();toast(`Level ${pals.length} is the highest pal level.`)
+        }
+        return
+      }
+      selectLane(i);return
+    }
+    let st=laneStats(i),boardLevel=Math.max(0,...board);if(!boardLevel) {
+      toast('Summon a pal before attacking.');return
+    }
+    let chosen=selected>=0&&board[selected]?selected:-1,slot=chosen>=0?chosen:board.findIndex(v=>v===boardLevel);lanePals[i]=board[slot];laneSlots[i]=slot;board[slot]=0;selected=-1;selectedLane=-1;laneHp[i]=laneHp[i]==null?st.hp:Math.min(st.hp,laneHp[i]);updateLaneSelection();save();renderBoard();let stage=$all('.stage')[i],ally=$('.combatant',stage),lv=lanePals[i],tick=0;laneBusy[i]=true;ally.classList.remove('empty');ally.innerHTML=`<span class="lvl">LVL ${lv}</span>${palMarkup(lv)}<span class="swordtag">${fmtAttack(lv)} ATK</span>`;stage.querySelector('.stageStatus').innerHTML='<b>FIGHT!</b><br>Your pal attacks';toast('Battle started. Your pal attacks automatically.');sound('attack');if(guidePhase==='send')finishGuide();
+    laneLoops[i]=setInterval(()=> {
+      tick++;if(motion){stage.classList.remove('attacking');void stage.offsetWidth;stage.classList.add('attacking');setTimeout(()=>stage.classList.remove('attacking'),430);let oldHit=stage.querySelector('.hitFlash');if(oldHit)oldHit.remove();let hit=document.createElement('span');hit.className='hitFlash';stage.appendChild(hit);setTimeout(()=>hit.remove(),380)}if(shakeEnabled) {
+        stage.classList.add('shake');setTimeout(()=>stage.classList.remove('shake'),180)
+      }
+      sound('attack');laneHp[i]=Math.max(0,laneHp[i]-attackPower(lanePals[i]));let bar=$('.stage>.healthbar i',stage);if(bar)bar.style.width=`${laneHp[i]/st.hp*100}%`;let h=$('.health',stage);if(h)h.textContent=`${fmtBoss(laneHp[i])} HP`;save();if(laneHp[i]<=0) {
+        clearInterval(laneLoops[i]);laneLoops[i]=null;stage.classList.remove('attacking','defending');stage.classList.add('defeated');let reward=st.reward;wins++;waves[i]++;laneHp[i]=null;sound('win');fireworksAt(stage.querySelector('.boss'));animateBossCoins(stage,reward);let burst=document.createElement('span');burst.className='coinBurst';burst.textContent=`+${fmt(reward)}`;stage.appendChild(burst);save();toast(`Boss defeated! Collecting ${fmt(reward)} coins...`);setTimeout(()=> {
+          returnLanePal(i);laneBusy[i]=false;if(selectedLane===i)selectedLane=-1;updateLaneSelection();save();if(stage.isConnected)renderBoard()
+        },700)
+      }
+    },520)
+  }
+  function clearGuideTargets(){
+    $all('.tutorialTarget').forEach(x=>x.classList.remove('tutorialTarget'));
+  }
+  function setGuideFinger(fromEl,toEl){
+    const finger=$('#tutorialFinger');if(guideFingerAnimation){guideFingerAnimation.cancel();guideFingerAnimation=null;}
+    if(!fromEl||!toEl){finger.hidden=true;return;}
+    const a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect();
+    const x1=a.left+a.width/2,y1=a.top+a.height/2,x2=b.left+b.width/2,y2=b.top+b.height/2;
+    finger.hidden=false;
+    guideFingerAnimation=finger.animate([{left:`${x1}px`,top:`${y1}px`,transform:'translate(-12px,-8px) scale(1)'},{left:`${x2}px`,top:`${y2}px`,transform:'translate(-12px,-8px) scale(.88)'},{left:`${x2}px`,top:`${y2}px`,transform:'translate(-12px,-8px) scale(1)'}],{duration:1450,iterations:Infinity,easing:'ease-in-out',direction:'alternate'});
+  }
+  function finishGuide(){
+    guidePhase='';guideStep=-1;document.body.classList.remove('tutorial-lock');clearGuideTargets();$('#tutorialCard').hidden=true;$('#tutorialShade').classList.remove('open');$('#tutorialFinger').hidden=true;if(guideFingerAnimation){guideFingerAnimation.cancel();guideFingerAnimation=null;}localStorage.setItem('plimbleTutorialSeen','yes');toast('Tutorial complete! You are ready to play.');
+  }
+  function tutorialMergeDone(mergedIndex){
+    guidePhase='send';guideStep=1;renderBoard();clearGuideTargets();const pal=$('#board').children[mergedIndex],stage=$all('.stage')[0];pal?.classList.add('tutorialTarget');stage?.classList.add('tutorialTarget');$('#tutorialTitle').textContent='Now send it to the boss!';$('#tutorialText').textContent='Hold the pal, drag to the boss, release.';setGuideFinger(pal,stage);
+  }
+  function startGuide(){
+    modal('settingsModal',false);modal('infoModal',false);$('#tutorialAuto').hidden=true;
+    let pair=null;for(let a=0;a<board.length;a++){if(!board[a])continue;for(let b=a+1;b<board.length;b++){if(board[a]===board[b]){pair=[a,b];break;}}if(pair)break;}
+    if(!pair){toast('You need two matching pals on the board to practise merging.');return;}
+    guidePair=pair;guidePhase='merge';guideStep=0;document.body.classList.add('tutorial-lock');$('#tutorialCard').hidden=false;$('#tutorialShade').classList.add('open');$('#tutorialTitle').textContent='Merge these two pals!';$('#tutorialText').textContent='Tap the first pal, then the second.';renderBoard();clearGuideTargets();const first=$('#board').children[pair[0]],second=$('#board').children[pair[1]];first?.classList.add('tutorialTarget');second?.classList.add('tutorialTarget');setGuideFinger(first,second);
+  }
+  $('#tutorialBtn').onclick=startGuide;
+  function modal(id,on) {
+    $('#'+id).classList.toggle('open',on)
+  }
+  function askConfirm(action) {
+    pendingAction=action;if(action==='trash') {
+      let count=trashSelection.size;$('#confirmTitle').textContent='Discard selected pals?';$('#confirmText').textContent=`This will permanently discard ${count} ${count===1?'pal':'pals'}. You will not get coins for them.`;$('#confirmDo').textContent=`Discard ${count} ${count===1?'pal':'pals'}`
+    } else {
+      $('#confirmTitle').textContent='Reset all progress?';$('#confirmText').textContent='This will reset your pals, coins, and boss progress. This cannot be undone.';$('#confirmDo').textContent='Reset game'
+    }
+    modal('confirmModal',true)
+  }
+  function cancelConfirm() {
+    pendingAction=null;modal('confirmModal',false)
+  }
+  function runConfirm() {
+    let action=pendingAction;pendingAction=null;modal('confirmModal',false);if(action==='trash') {
+      let discarded=[...trashSelection].filter(i=>board[i]&&!laneSlots.includes(i));discarded.forEach(i=>board[i]=0);trashSelection.clear();trashMode=false;selected=-1;save();renderBoard();toast(`Discarded ${discarded.length} ${discarded.length===1?'pal':'pals'}.`)
+    } else if(action==='reset') {
+      if(laneBusy.some(Boolean)) {
+        toast('Wait for all battles to finish before resetting.');return
+      }
+      board=baseBoard.slice();lanePals=[0,0,0];laneSlots=[null,null,null];laneHp=[null,null,null];laneLoops=[null,null,null];coins=baseCoins;wins=0;waves=[0,0,0];selected=-1;selectedLane=-1;trashMode=false;trashSelection.clear();save();renderBoard();modal('settingsModal',false);toast('Progress reset.')
+    }
+  }
+  // Press and drag a board pal either onto another tile to merge/swap,
+  // or onto the hand-drawn bin to discard it.
+  function moveDragGhost(x,y) {
+    if(!boardDrag?.ghost)return;
+    boardDrag.ghost.style.left=`${x}px`;
+    boardDrag.ghost.style.top=`${y}px`;
+  }
+  function clearBoardDragVisuals() {
+    $all('.cell.drag-source,.cell.drag-over').forEach(x=>x.classList.remove('drag-source','drag-over'));
+    $('#trashDrop').classList.remove('drag-over');
+    $all('.stage.drag-over').forEach(x=>x.classList.remove('drag-over'));
+    if(boardDrag?.ghost)boardDrag.ghost.remove();
+  }
+  $('#board').addEventListener('pointerdown',e=>{
+    if(e.button!==undefined&&e.button!==0)return;
+    const cell=e.target.closest('.cell');
+    if(!cell)return;
+    const from=[...$('#board').children].indexOf(cell);
+    if(from<0||!board[from]||trashMode)return;
+    boardDrag={pointerId:e.pointerId,from,startX:e.clientX,startY:e.clientY,active:false,target:null,ghost:null};
+  });
+  document.addEventListener('pointermove',e=>{
+    if(!boardDrag||e.pointerId!==boardDrag.pointerId)return;
+    const dx=e.clientX-boardDrag.startX,dy=e.clientY-boardDrag.startY;
+    if(!boardDrag.active&&Math.hypot(dx,dy)>7){
+      boardDrag.active=true;suppressBoardClick=true;
+      const source=$('#board').children[boardDrag.from];
+      source?.classList.add('drag-source');
+      const ghost=document.createElement('div');
+      ghost.className='drag-ghost';
+      ghost.innerHTML=`<span class="level">LVL ${board[boardDrag.from]}</span>${palMarkup(board[boardDrag.from])}`;
+      document.body.appendChild(ghost);
+      boardDrag.ghost=ghost;
+    }
+    if(!boardDrag.active)return;
+    e.preventDefault();
+    moveDragGhost(e.clientX,e.clientY);
+    $all('.cell.drag-over').forEach(x=>x.classList.remove('drag-over'));
+    $('#trashDrop').classList.remove('drag-over');
+    $all('.stage.drag-over').forEach(x=>x.classList.remove('drag-over'));
+    const under=document.elementFromPoint(e.clientX,e.clientY);
+    const trash=under?.closest('#trashDrop');
+    const cell=under?.closest('#board .cell');
+    const stage=under?.closest('#stages .stage');
+    boardDrag.target=trash?'trash':cell?`cell:${[...$('#board').children].indexOf(cell)}`:stage?`stage:${stage.dataset.stage}`:-1;
+    if(trash)trash.classList.add('drag-over');
+    else if(cell)cell.classList.add('drag-over');
+    else if(stage)stage.classList.add('drag-over');
+  },{passive:false});
+  document.addEventListener('pointerup',e=>{
+    if(!boardDrag||e.pointerId!==boardDrag.pointerId)return;
+    const drag=boardDrag;
+    clearBoardDragVisuals();
+    boardDrag=null;
+    if(!drag.active)return;
+    suppressBoardClick=true;
+    if(drag.target==='trash'&&board[drag.from]){
+      trashSelection.clear();trashSelection.add(drag.from);askConfirm('trash');
+    }else if(typeof drag.target==='string'&&drag.target.startsWith('cell:')){
+      const targetIndex=Number(drag.target.slice(5));if(targetIndex>=0&&targetIndex!==drag.from){selected=drag.from;pick(targetIndex);}
+    }else if(typeof drag.target==='string'&&drag.target.startsWith('stage:')){
+      const stageIndex=Number(drag.target.slice(6));if(stageIndex>=0&&stageIndex<3&&board[drag.from]){selected=drag.from;tutorialDropInProgress=true;attack(stageIndex);tutorialDropInProgress=false;}
+    }
+    setTimeout(()=>{suppressBoardClick=false},0);
+  });
+  document.addEventListener('pointercancel',e=>{
+    if(!boardDrag||e.pointerId!==boardDrag.pointerId)return;
+    clearBoardDragVisuals();boardDrag=null;
+    setTimeout(()=>{suppressBoardClick=false},0);
+  });
+  $('#summon').onclick=()=> {
+    const button=$('#summon');
+    button.classList.remove('tapFx');
+    void button.offsetWidth;
+    button.classList.add('tapFx');
+    setTimeout(()=>button.classList.remove('tapFx'),650);
+    summon();
+  };$('#reset').onclick=()=>askConfirm('reset');$('#confirmDo').onclick=runConfirm;$('#confirmCancel').onclick=cancelConfirm;$('#confirmClose').onclick=cancelConfirm;$('#settingsBtn').onclick=()=>modal('settingsModal',true);$('#infoBtn').onclick=()=>modal('infoModal',true);$all('[data-close]').forEach(b=>b.onclick=()=>modal(b.dataset.close,false));$all('.modal-bg').forEach(m=>m.onclick=e=> {
+    if(e.target===m) {
+      m.classList.remove('open');if(m.id==='confirmModal')pendingAction=null
+    }
+  });document.addEventListener('keydown',e=> {
+    if(e.key==='Escape'&&guidePhase) {e.preventDefault();e.stopPropagation();return;}if(e.key==='Escape') {
+      $all('.modal-bg').forEach(x=>x.classList.remove('open'));pendingAction=null;if(guideStep>=0)showGuide(-1)
+    }
+  });
+  $('#musicToggle').onclick=()=> {
+    musicEnabled=!musicEnabled;syncSettings();saveSettings();if(musicEnabled) {
+      audio();startMusic()
+    } else stopMusic()
+  };$('#sfxToggle').onclick=()=> {
+    sfxEnabled=!sfxEnabled;syncSettings();saveSettings();if(sfxEnabled)sound('coin')
+  };$('#motionToggle').onclick=()=> {
+    motion=!motion;syncSettings();saveSettings()
+  };$('#shakeToggle').onclick=()=> {
+    shakeEnabled=!shakeEnabled;syncSettings();saveSettings()
+  };$('#musicVolume').oninput=e=> {
+    musicVolume=Number(e.target.value)/100;saveSettings()
+  };$('#sfxVolume').oninput=e=> {
+    sfxVolume=Number(e.target.value)/100;saveSettings()
+  };$('#glow').oninput=e=> {
+    $('#board').style.filter=`drop-shadow(0 0 ${Number(e.target.value)/10}px #58eaff)`;saveSettings()
+  };$('#theme').onchange=e=> {
+    themeName=e.target.value;applyTheme();saveSettings()
+  };loadSettings();syncSettings();load();for(let i=0;i<3;i++)returnLanePal(i);save();renderBoard();if(musicEnabled)document.addEventListener('pointerdown',()=> {
+    if(musicEnabled)startMusic()
+  }, {
+    once:true
+  });if(!localStorage.getItem('plimbleTutorialSeen')) {
+    localStorage.setItem('plimbleTutorialSeen','yes');setTimeout(startGuide,350)
+  }
 })();
-</script>
-</body></html>
-
-
-
-
+  </script>
+ </body>
+</html>
